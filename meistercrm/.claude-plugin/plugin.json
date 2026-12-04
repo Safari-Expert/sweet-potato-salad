@@ -1,7 +1,7 @@
 {
   "name": "meistercrm",
   "displayName": "MeisterCRM",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Operate MeisterCRM and prepare supplier contracts for your travel catalog.",
   "author": {
     "name": "MeisterCRM"

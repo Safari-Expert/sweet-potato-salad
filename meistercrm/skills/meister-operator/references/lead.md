@@ -19,7 +19,7 @@ For every create request, compare the supplied email and full name with the conn
 | Match | Action |
 | --- | --- |
 | One exact full email match, or a name-only request with one exact full name match | Use the matched representative without another question. |
-| Email domain only, conflicting name and email, or multiple plausible representatives | Ask once, e.g. “This email shares a domain with the saved representative Alex at Example Travel. Should I create this as a represented lead?” If several entries fit, identify the intended one. A yes uses the selected entry. A no creates a direct lead. |
+| Email domain only, conflicting name and email, or multiple plausible representatives | Ask once. For example, if the only link between an inquiry from `desk@marula.example` and Nora’s saved address `nora@marula.example` is the domain, ask “Is Nora representing the traveler on this trip?” If several entries fit, identify the intended one. A yes uses the selected entry. A no creates a direct lead. |
 | No match and no other indication of an agency | Create a direct lead without asking about representation. Omit `represented` and `metadata.agent_ref`. |
 
 For a represented lead, set `fields.represented` to the JSON boolean `true` and copy the **entire selected workspace entry** into `fields.metadata.agent_ref`, including `agent_name`, `agent_email`, `agent_phone` and the complete saved `agent_logo` and `agent_avatar` objects when present. Keep the inquiry’s contact details in `fields.contact`. Verify the saved lead’s representation and representative after creation.

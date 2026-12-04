@@ -14,7 +14,7 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 | [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, profile, members, seats, Brand Kit and the MCP functions available in Settings. |
 | [Integrations](references/integrations.md) | Connect a client, select MCP permissions and check workspace access. |
 | [Pipeline](references/pipeline.md) | Find leads by stage and move a lead through the pipeline. |
-| [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives and build traveler rosters with trip-based birth dates. |
+| [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives, handle shared email domains and build traveler rosters with trip-based birth dates. |
 | [Tasks](references/tasks.md) | Find, create, assign, edit, resolve and reopen lead tasks. |
 | [Email](references/email.md) | Select a mailbox, read a thread, reply or send an email. |
 | [Chat and WhatsApp](references/whatsapp.md) | Find a chat, read messages, reply or send to a number. |
