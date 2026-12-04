@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "meistercrm-staging": {
+      "type": "http",
+      "url": "https://staging.meistercrm.com/mcp",
+      "oauth": {
+        "clientId": "meistercrm-codex",
+        "callbackUrl": "http://127.0.0.1/callback"
+      }
+    }
+  }
+}
