@@ -1,5 +1,7 @@
 # Supplier evidence and lodge folders
 
+For file preparation alone, finish at delivery. For an import request, give **Meister Contract Operator** the reviewed workbook and source evidence, the intended workspace and master if known, and the outstanding questions for held rows. Use that skill for saved rate-year tags and post-import checks.
+
 Identify each source by filename, issue/amendment date and page. Distinguish physical PDF pages (one-based, used for extraction) from printed page labels. Read the whole applicable section including regional taxes, restrictions, age, meals and validity clauses. Follow page continuations. Preserve names, currency and unit exactly in the evidence sheet. An unsupported amount stays blank and the reason is recorded. Evidence of a free charge gives a numeric zero.
 
 Use one folder per identifiable lodge under the specified customer destination. Search the folder for a matching season/edition and file IDs. Inspect existing material before updating. Handle unrelated existing files with the customer if the three-file limit requires moving or deleting them. Keep at most:

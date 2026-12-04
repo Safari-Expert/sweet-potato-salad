@@ -1,8 +1,14 @@
 # Connected MeisterCRM workflow
 
+Use this skill when a customer has prepared rates or wants to operate on an existing catalog. To derive rates from source documents, use **Meister PDF to Contract** first. Start with the intended workspace and record, the specific changes requested and the available evidence. For rate imports, use the reviewed workbook. Apply the customer’s selected tariff regardless of the company named on the source or its signature status.
+
+Read the [approval gates](approval-gates.md) for workspace, permissions and the approvals needed for the requested actions. Resolve the catalog master, including spelling variants, location, currency and service/room identity through connected MeisterCRM search and owner catalog list. Keep separate properties, routes, editions and currencies distinguishable.
+
 Discover the catalog search/list, item/contract read/write, file staging, validation, commit and attachment tools on the connected customer account. Read each tool's current input schema, accepted kind values, permissions and size limits. Before the first catalog change, check that each needed operation and its contract-workflow attribution are available in this connection. For workbook import, check staging, validation and commit individually. For PDF delivery also check the attachment tool. If a required operation or attribution is unavailable, finish the files, identify the pending action and reconcile before any later retry. Use the supported file import for the reviewed workbook. Scope the work to the authorized catalog and customer. Match owner master IDs using multiple identifying facts. For a room use the owning hotel. For a rate use its actual catalog owner. Read existing contracts across the relevant validity window, including pagination. Compare raw supplier currency without silent conversion; document an expressly authorized exchange rate and date. Align ages, pax, dates and local names across copies and verify eligibility after clipping to validity.
 
 ## Review on the master
+
+Record the basis for calculated rates on `Original`.
 
 Read the owning catalog master’s top-level `ai_source` and its current owner-visible values. Use `ai_source.ai_comment` only for a concise question whose answer is needed to proceed. Identify the affected rate, room or season and include the source page when it helps the customer answer. Keep the question within 400 characters. Track other open questions and source evidence on `Original` so they can be taken up in turn.
 
@@ -29,6 +35,8 @@ An answer, updated source or changed preparation rule can make previously held w
 
 ## Import and attachment
 
+Use [Upload photos and contract files](catalog-uploads.md) to prepare the MCP input and verify the transfer before attaching a PDF or importing rates.
+
 1. Compare candidate contract identity (master/room, dates, currency, age/pax, occupancy, service/route and other pricing dimensions) and all commercial values with existing records. Use family-specific identity and importer rules. Skip exact matches. A changed payload with a uniquely identified existing contract is an individual correction through `update_catalog_contract` using the existing ID, changed commercial fields and `contract_workflow: true`. Re-read the contract. Stop ambiguous matches or conflicting overlaps for that row.
 2. Stage the exact delivered XLSX, with **Contracts** first and **Original** second. Contracts contains the supported payable rows, including matches with existing contracts. Keep unpriced/ambiguous commercial terms only on Original. Validation filters duplicates and holds unrepresentable or conflicting rows while admitting distinct new rows. Review each reported outcome. Preserve both sheets in the submitted bytes even when only some rows are new. Current XLSX limits are 8 MiB for hotel, 5 MiB for flight and 2 MiB for other kinds. PDF files are limited to 5 MiB. Consult the connected tool schema for updated limits.
 3. Call `stage_catalog_contract_file` with `filename` and binary bytes encoded once in `content_base64`. Pass its `file_id` to `validate_catalog_contract_import` with `kind` (`hotel`, `activity`, `addon`, `transfer`, `flight` or `location`), owning catalog `id` and `language`. The connected account needs its staged-file, validate, commit or attachment permissions for the relevant step. Review the actual proposed rows, existing conflicts, warnings and counts. Commit independently eligible new rows according to the validation receipt. For a later correction revise the same customer workbook and restage the corrected artifact for a fresh validation. Keep validation scoped to the file and target it covers. Once authorized, call `commit_catalog_contract_import` with that `validation_id` and `confirmed: true`. A ready receipt can be committed. Resolve a blocked receipt before import. For committed, partial or unknown outcomes, reconcile saved IDs and individual row results before retrying any missing rows. Read back amounts, dates and scope. Report pending validation or commit failures accurately.
@@ -36,3 +44,7 @@ An answer, updated source or changed preparation rule can make previously held w
 5. Where a tool, write permission or supported file transfer is unavailable, finish the customer artifact and any independent work. Record the outstanding CRM step and missing capability in the handoff. Use the owning master’s review field only if the customer must answer a specific question for the work to proceed. Never request passwords or session tokens.
 
 For a tax question, identify the source page, affected dates and components in the master comment. Apply the customer’s answer only to that scope. See Tanzania TDL decision examples (see **Meister PDF to Contract**, Tanzania hotel VAT and Tourism Development Levy).
+
+## Verify and hand off
+
+Re-read changed masters, attachments and affected contracts. Report counts for created, imported, corrected, duplicate and held rows, property links and the exact outstanding question for each affected master.

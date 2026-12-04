@@ -2,7 +2,7 @@
   "mcpServers": {
     "meistercrm": {
       "type": "http",
-      "url": "https://app.meistercrm.com/mcp",
+      "url": "https://dev.meistercrm.com/mcp",
       "oauth": {
         "clientId": "meistercrm-claude"
       }

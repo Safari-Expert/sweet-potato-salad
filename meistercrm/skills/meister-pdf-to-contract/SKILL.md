@@ -5,39 +5,45 @@ description: Convert supplier PDFs, spreadsheets and amendments into MeisterCRM 
 
 # Meister PDF to Contract
 
-Use this skill to prepare files for review. For an import request, give **Meister Contract Operator** the reviewed workbook and source evidence, the intended workspace and master if known, and the outstanding questions for held rows. For file preparation alone, finish at delivery.
+## Preparation and delivery
 
-Turn the supplier’s current terms into traceable, import-ready rates. Begin with the supplied source and amendments, the requested rate scope, validity window and destination. A destination can be a connected Google Drive folder or an explicitly supplied local directory. Use the customer's connected Drive by default. Resolve the intended folder by ID and check for existing lodge files before creating anything. Ask for a destination only if access or matching is genuinely ambiguous.
+| Reference | What it covers |
+| --- | --- |
+| [Source documents to rate workbooks](references/general/source-etl.md) | Start here for the conversion workflow, source inventory, extraction, provenance and workbook delivery. |
+| [Client folders](references/general/client-folder-operations.md) | Select and verify the customer’s destination, isolate working files and reuse existing deliverables. |
+| [Rule ownership and precedence](references/general/rule-ownership.md) | Resolve conflicts among customer decisions, supplier terms, amendments and preparation rules. |
+| [Location matching](references/location-reference/live-reference.md) | Verify workspace access and match places and transport endpoints, including ambiguous or missing references. |
+| [Schema and validation](references/general/schema-and-validation.md) | Check template headers, field formats, record identity, date ranges and saved workbook values. |
+| [Checking gates](references/general/checking-gates.md) | Reconcile source coverage, investigate exceptions and decide which rates are ready for delivery. |
+| [Local preparation tools](references/local-tools.md) | Use the bundled helpers to build a property PDF and a two-sheet workbook, then stage the final file. |
+| [Evidence, delivery and handoff](references/delivery.md) | Verify each lodge’s PDF and workbook, deliver the files and hand off a requested import to Meister Contract Operator. |
 
-Keep supplier prices, documents, customer identifiers and files within the customer-selected destination and connected CRM. Use the host’s supported file/document tools or the included local helpers for file handling. No network service is required for local preparation.
+## Rate families
 
-## Prepare the rates
+| Reference | What it covers | CSV template |
+| --- | --- | --- |
+| [Accommodation overview](references/hotels.md) | Buying rates, room shares, meal plans, country adjustments and booking limits. | |
+| [Activities, transfers and flights overview](references/transport-activities.md) | Charging units, routes and schedules for transport and activities. | |
+| [Location fees and add-ons overview](references/locations-addons.md) | Location fees and optional or compulsory extras by charging basis. | |
+| [Hotel conversion](references/hotels/workflow.md) | Convert hotel, room and rate identities, seasons and supplements, then reconcile the workbook to the tariff. | [Hotel](assets/templates/hotel.csv) |
+| [Activity conversion](references/activities/workflow.md) | Map charging models, age eligibility, capacity, duration and activity location. | [Activity](assets/templates/activity.csv) |
+| [Transfer conversion](references/transfers/workflow.md) | Match transfer types, endpoints, direction, capacity and price bands. | [Transfer](assets/templates/transfer.csv) |
+| [Flight conversion](references/flights/workflow.md) | Structure flight routes, schedules, fare validity, ages and availability. | [Flight](assets/templates/flight.csv) |
+| [Location conversion](references/locations/workflow.md) | Map tariff distinctions, fee families, age bands and seasons to location rows. | [Location](assets/templates/location.csv) |
+| [Add-on conversion](references/addons/workflow.md) | Determine placement, charge basis, grouping and feature fields for extras. | [Add-on](assets/templates/addon.csv) |
 
-1. Inventory source editions, printed and physical PDF page numbers, suppliers, properties, services, currencies, eligibility, geography and effective dates. Identify shared terms before splitting a multi-property PDF. Record the exact commercial scope of each table. Read [the evidence and delivery rules](references/delivery.md).
-2. Open the detailed workflow in the guides below for each item family. For a quick orientation, select the relevant [hotel](references/hotels.md), [activity, transfer or flight](references/transport-activities.md), or [location or add-on](references/locations-addons.md) rules. Treat a confirmed customer instruction as authoritative within its stated scope. Apply newer applicable amendments over earlier terms, then specific dated terms over general terms. Record any instructed departure from a supplier term. Use the explicit stay or service dates for the selected tariff. Prepare the user's selected rates regardless of which company is named on the supplied document or whether it has been signed. The same eligibility rule applies at import. Skip company-name, signature and signed-return checks. Apply the documented rules directly wherever their conditions hold. If the source, an applicable rule and existing customer decisions leave a material question unresolved, ask about the affected rows and continue preparing the rest.
-3. Model payable rows using the exact ordered headers in `assets/templates/`. Keep source measurements, quoted amounts and page references alongside each row. Derive original/TDL/final evidence before import. Run [the portable helpers](references/local-tools.md) for the lodge PDF and the two-sheet workbook (Contracts, then Original). Use an existing matching workbook in place. Check unreadable scans against the rendered original. Treat numbers, signs, dates and table footnotes as unreliable until visually verified.
+## Hotel preparation and review
 
-Use the current [client folder](references/general/client-folder-operations.md), [rule precedence](references/general/rule-ownership.md), [source extraction](references/general/source-etl.md), [location matching](references/location-reference/live-reference.md), [schema and validation](references/general/schema-and-validation.md) and [checking gates](references/general/checking-gates.md). For a connected lookup, verify the target workspace and its read permission before accessing customer records. Authorize live changes separately through **Meister Contract Operator**. If CRM lookup is unavailable, identify the unresolved reference for the operator. File preparation can proceed for independently supported rows.
+| Reference | What it covers |
+| --- | --- |
+| [Source intake](references/hotels/source-intake.md) | Establish the requested scope, inventory each source and identify supported rates. |
+| [Buying-rate evidence](references/hotels/commercial-and-signatures.md) | Select eligible supplier buying rates and retain the evidence linking each nightly tariff to its source. |
+| [Dates and seasons](references/hotels/dates-and-seasons.md) | Resolve editions, operating calendars, holidays, closures and overlaps. |
+| [Occupancy and ages](references/hotels/occupancy-and-ages.md) | Identify rooms, convert occupancy prices and verify fixed-room and missing-place supplements. |
+| [Child policy](references/hotels/child-policy.md) | Derive age and admission bands, child-sharing rates and child-only quotes. |
+| [Meal plans](references/hotels/meal-plans.md) | Determine the baseline board, increments, compulsory charges and child or holiday adjustments. |
+| [Tanzania VAT and Tourism Development Levy](country/tanzania/vat-and-tdl.md) | Apply the mainland, Unguja and Pemba rules for inclusions, adjustments and rounding. |
+| [Source and calendar tools](references/hotels/preparation-tools.md) | Run the hotel PDF inventory, extraction cache and inclusive date-interval helpers. |
+| [Supplier collection review](references/hotels/source-review.md) | Pair sources and outputs across properties, review commercial coverage and verify findings independently. |
 
-## Select the rate family
-
-- [Hotel contract conversion](references/hotels/workflow.md) · [CSV template](assets/templates/hotel.csv)
-- [Activity contract rules](references/activities/workflow.md) · [CSV template](assets/templates/activity.csv)
-- [Transfer contracts](references/transfers/workflow.md) · [CSV template](assets/templates/transfer.csv)
-- [Flight contracts](references/flights/workflow.md) · [CSV template](assets/templates/flight.csv)
-- [Location contracts](references/locations/workflow.md) · [CSV template](assets/templates/location.csv)
-- [Add-on contract conversion](references/addons/workflow.md) · [CSV template](assets/templates/addon.csv)
-
-## Prepare and check hotel rates
-
-- [Hotel source intake](references/hotels/source-intake.md)
-- [Hotel buying-rate evidence](references/hotels/commercial-and-signatures.md)
-- [Hotel dates, seasons and operating scope](references/hotels/dates-and-seasons.md)
-- [Hotel occupancy, ages and missing places](references/hotels/occupancy-and-ages.md)
-- [Hotel child policy, ages and admission](references/hotels/child-policy.md)
-- [Hotel baseline and meal plans](references/hotels/meal-plans.md)
-- [Tanzania hotel VAT and Tourism Development Levy](country/tanzania/vat-and-tdl.md)
-- [Hotel source and calendar tools](references/hotels/preparation-tools.md)
-- [Reviewing a collection of supplier contracts](references/hotels/source-review.md)
-
-For mainland Tanzania, Unguja and Pemba, apply the country rules for inclusions, adjustments and rounding. Check worked examples under [Reconcile the tariff against the workbook](references/hotels/workflow.md#reconcile-the-tariff-against-the-workbook). For saved rate-year tags and post-import checks use **Meister Contract Operator**.
+**Maintaining this index.** Link every file under `references/` here with a one-line description of its responsibility, including empty placeholders. Update the entry whenever you add, rename, move or change a reference. Keep tool lists and procedures in the owning reference.
