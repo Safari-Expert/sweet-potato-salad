@@ -1,0 +1,20 @@
+{
+  "name": "meistercrm",
+  "interface": {
+    "displayName": "MeisterCRM"
+  },
+  "plugins": [
+    {
+      "name": "meistercrm",
+      "source": {
+        "source": "local",
+        "path": "./meistercrm-openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
