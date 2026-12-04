@@ -1,0 +1,34 @@
+# Catalog master records
+
+| MCP tool | How to use it |
+| --- | --- |
+| `describe_catalog_type` | Choose the [record kind](item-types.md) and look up its current writable fields. |
+| `list_catalog_items`, `get_catalog_item` | Search by kind, optional `query` and `offset` and include the hotel’s `parent_id` for room lists. Read the matched ID and establish whether the workspace owns the item. |
+| `create_catalog_item`, `update_catalog_item` | Send the intended `fields`. Supply the hotel’s `parent_id` for a new room or the item’s `id` for an update. Read back the saved fields. |
+| `attach_catalog_image` | Append one verified picture to an activity, hotel, room or transfer and confirm its returned file ID in the gallery. |
+| `delete_catalog_item` | Apply the [deletion gate](../approval-gates.md) for the item and affected children, then verify the removal. |
+
+## Find, create or edit
+
+Search before creating. Create the property before its rooms. For a country or location use the [destination guide](../destination-setup.md) to resolve the geographic reference and initialize its workspace detail when needed. For a supplier workbook or document use [contract files](import-export.md).
+
+- **Hotel and room.** The hotel holds location, supplier, meal plans, tags and pricing settings. Change maximum occupancy and room description on the room. Seasonal prices and supplements belong to the room’s [contracts](contracts.md).
+- **Activity.** Set duration in minutes on both `activity_duration_min` and `duration` for consistent catalog and proposal display. For 90 minutes, verify both fields are 90 and the catalog shows 1.5 hours.
+- **Transfer.** When editing its fleet, match the registration, make, model and capacity. Preserve all retained vehicles and apply the [removal gate](../approval-gates.md) if the change drops an entry.
+- **Flight and add-on.** Route, schedule and fare belong to the airline’s contracts. On an add-on master preserve feature order, translated content, day/global placement and group/person basis.
+- **Pricing.** Where supported, currency denominates supplier costs, group pricing sets the unit, and **Ignore proposal markup** controls application of the proposal-wide markup. Use zero-cost only for deliberately free services. Look up an applicable contract for a missing price.
+
+## Hotel contract review and pricing notes
+
+Use the owning hotel’s `ai_source.ai_comment` for the specific unanswered contract question, identifying affected rooms, dates or rates. Read `ai_source.ai_solution` first. Once resolved, replace the question with the next blocker or set `ai_comment` to `""`. Preserve the answer and verify both fields on the hotel. Reserve hotel `notes` for known manual adjustments the saved rates cannot apply. Keep adjustments included in the rates in the workbook’s `Original` sheet.
+
+## Descriptions and pictures for new items
+
+1. Write verified, customer-facing text in every language required. Count **200–300 characters inclusive excluding whitespace** per description, including punctuation. For plain text, use `len("".join(description.split()))`.
+2. Find an image of the specific item or room type from the operator, supplier or an appropriately licensed source. Retain required attribution. For an unnamed demo service, label an illustrative picture when appropriate.
+3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. The photo can be up to **10 MiB** before base64 encoding. The backend compresses JPEG and PNG using the catalog drawer’s WebP settings. For a room use the room ID. The tool appends the image and preserves the cover. For country or location pictures use [destination slots](../destination-setup.md). For other kinds, identify the outstanding picture and the CRM gallery when available.
+4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `hotel_photo_id`, `room_images` or `transfer_photo_id`, respectively. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
+
+## Remove an item
+
+Identify workspace, ownership, parent and affected children before applying [Approval Gates](../approval-gates.md). An owned hotel deletion removes rooms and their rates. A room deletion removes its rates. An activity deletion can remove images and contracts. Use CRM sharing controls to remove access to a shared item. For a single rate use [Contracts](contracts.md). After an uncertain deletion, inspect the catalog before another attempt.

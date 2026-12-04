@@ -4,4 +4,6 @@ Connect your MeisterCRM account to work with travel leads, tasks, proposals, and
 
 After installation, connect MeisterCRM, sign in, and choose the workspace actions to approve. Start by asking which workspace you are connected to. The approved actions and your current CRM permissions determine what you can do. Manage or disconnect the connection under **Settings → Integrations → MCP** in MeisterCRM.
 
+In Codex desktop, open the MeisterCRM plugin settings. Under **MCP servers**, choose **Open MCP settings** beside the server. In the **From plugins** group, select **Authenticate**. The staging marketplace lists `meistercrm-staging`.
+
 [Support](https://www.meistercrm.com/en/contact) · [Privacy](https://www.meistercrm.com/en/privacy) · [Terms](https://www.meistercrm.com/en/terms)
