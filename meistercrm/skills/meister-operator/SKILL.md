@@ -1,39 +1,60 @@
 ---
 name: meister-operator
-description: Operate MeisterCRM through connected MCP tools. Onboard a workspace from a tour website and build a demo proposal with zero or placeholder prices. Manage leads, travelers, tasks, members, catalog items, rates, messages and templates. Populate Draft itineraries and save reusable proposal templates.
+description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Onboard a tour operator from a published trip and verify a demo quote.
 ---
 
 # Meister Operator
 
-**Open [Approval Gates](references/approval-gates.md) at the start of every run, including read-only requests.** If the file is unavailable, stop before calling a tool. Choose the guide for the requested task below.
+Read [Approval gates](references/approval-gates.md) first for the actions that require user confirmation. Then open the reference for the requested area. Use the tools available on the current connection.
 
-For supplier documents, use **Meister PDF to Contract** to prepare the rates and workbook. For a reviewed workbook or an existing supplier contract, use **Meister Contract Operator** to import, amend or verify catalog data.
+## Workspace and customers
 
-## Connect and check access
+| Reference | What it covers |
+| --- | --- |
+| [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, profile, members, seats, Brand Kit and the MCP functions available in Settings. |
+| [Integrations](references/integrations.md) | Connect a client, select MCP permissions and check workspace access. |
+| [Pipeline](references/pipeline.md) | Find leads by stage and move a lead through the pipeline. |
+| [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives and build traveler rosters with trip-based birth dates. |
+| [Tasks](references/tasks.md) | Find, create, assign, edit, resolve and reopen lead tasks. |
+| [Email](references/email.md) | Select a mailbox, read a thread, reply or send an email. |
+| [Chat and WhatsApp](references/whatsapp.md) | Find a chat, read messages, reply or send to a number. |
+| [Message templates](references/communications/templates.md) | Manage multilingual email and WhatsApp templates, render them and fill missing values. |
 
-In MeisterCRM, open **Settings → Integrations → MCP**, choose your client, and copy its setup prompt into that client. For manual setup, copy the server address and client ID on the card. Sign in yourself. On the approval screen, check the client, account and workspace. Choose **Read only**, **Select all**, or expand a category and check individual actions. Select all includes only actions available to your role and requested by this client. Review the selection before approving. Ask “Which MeisterCRM workspace am I connected to?” to check a connection with `get_context` access.
+## Proposals and onboarding
 
-Check the tools on the current connection and the granted actions under **MCP** before starting a workflow. Reading and sending correspondence, managing templates and managing records have separate grants. To reply to a conversation, select both read and send for that channel. To look up a lead’s contact details, include lead read access. Correspondence already carries any lead links found by the CRM. To personalize a send with a saved template, include view access to templates for that channel. If a required grant is missing, the user can reconnect and review their selection. Newly available permissions require their approval. If the client only requests lead permissions, it must request the additional actions before they can appear. If an action is still unavailable on an older connection or the user’s role cannot perform it, give the CRM steps from the guide. A permission grant lets a tool run. The user still decides which records to change and which messages to send.
+| Reference | What it covers |
+| --- | --- |
+| [Proposal menu](references/proposal.md) | Find proposals, create a blank or template-based Draft, open its editor and save reusable templates. |
+| [Themes and presentation](references/themes.md) | Proposal theme, header, detail cards, footer, destination content, inclusions and exclusions. |
+| [Itinerary and quotation](references/itinerary.md) | Build and verify a Draft timeline and quote. Find calculation, reallocation and Paximize actions. |
+| [Website itinerary and customer onboarding](references/website-itinerary.md) | Take an operator from a published tour or brochure to a branded workspace and verified demo proposal. |
 
-## What do you want to do?
+## Destinations and catalog
 
-| Task | Tools to look for on the connection | Guide |
-| --- | --- | --- |
-| Onboard an operator or recreate a published tour with demo pricing | Brand Kit, geography, catalog, lead and Draft itinerary actions | [Website itinerary to demo proposal](references/website-itinerary.md) |
-| Identify the user and workspace, find pipeline stages or resolve a country or location | `get_context`, `list_countries`, `list_locations` | [Workspace](references/workspace.md) |
-| Read workspace settings, check seats and members, invite a teammate, update a role or your profile | `get_workspace_seats`, `list_workspace_members`, `invite_workspace_member`, `update_member_role`, `get_workspace_settings`, `update_my_profile` | [Workspace](references/workspace.md) |
-| Find, read, create, update or delete a lead. Change its stage, contact or traveler roster | `list_leads`, `get_lead`, `create_lead`, `update_lead`, `delete_lead` | [Leads](references/leads.md) |
-| Read customer email, reply in a thread or send to a lead or email address | `list_email_accounts`, `list_emails`, `get_email`, `reply_email`, `send_email` | [Email](references/communications/email.md) |
-| Read WhatsApp messages, reply in a chat or send to a phone number | `list_whatsapp_chats`, `list_whatsapp_messages`, `reply_whatsapp`, `send_whatsapp` | [WhatsApp](references/communications/whatsapp.md) |
-| Find, apply, create, edit or delete a multilingual email or WhatsApp template | `list_message_templates`, `get_message_template`, `render_message_template`, `create_message_template`, `update_message_template`, `delete_message_template` | [Message templates and missing values](references/communications/templates.md) |
-| Assign a lead to another user | `list_assignable_agents`, `assign_lead_agents` | [Lead assignment](references/leads.md) |
-| Find, create, edit, resolve or reopen a task | `list_tasks`, `get_task`, `list_task_types`, `create_task`, `update_task`, `resolve_task`, `reopen_task` | [Tasks](references/tasks.md) |
-| Choose which catalog record to edit | `describe_catalog_type`, `list_catalog_items`, `get_catalog_item` | [Catalog item types](references/catalog/item-types.md) |
-| Create catalog items with verified descriptions and pictures, or edit an existing property, room, activity or fleet | `create_catalog_item`, `update_catalog_item`, `delete_catalog_item`, `attach_catalog_image`, `get_catalog_item` | [Catalog master records](references/catalog/master-records.md) |
-| Add, change or remove an individual rate | `list_catalog_contracts`, `get_catalog_contract`, `create_catalog_contract`, `update_catalog_contract`, `delete_catalog_contract` | [Catalog contracts](references/catalog/contracts.md) |
-| Download a template, validate and import a file, or export one item or a filtered catalog view | In MeisterCRM | [Catalog import and export](references/catalog/import-export.md) |
-| View proposals, create a Draft, populate its itinerary or save a new reusable template | `get_proposal`, `create_proposal`, `set_draft_itinerary`, `create_proposal_template` and proposal list/context tools | [Proposals](references/proposals.md) |
+| Reference | What it covers |
+| --- | --- |
+| [Destination setup](references/destination-setup.md) | Resolve countries and stops, initialize destination details and verify text and pictures. |
+| [Catalog item types](references/catalog/item-types.md) | Identify the catalog type, parent and writable fields for each service. |
+| [Catalog records](references/catalog/master-records.md) | Find and maintain properties, rooms, activities, fleets, suppliers and descriptions, and upload photos within the gallery limit. |
+| [Catalog contracts](references/catalog/contracts.md) | Inspect and maintain individual supplier rates and their coverage. |
+| [Catalog imports and exports](references/catalog/import-export.md) | Stage and validate a workbook, import reviewed rates, attach a contract PDF or export catalog data. |
+| [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Match or create catalog items and illustrative rates for a demo tour. |
 
-For an owned Draft, use the [proposal guide](references/proposals.md) to populate its dated and global selections. Use the saved editor link for changes outside that action. A reusable template can be created from a saved proposal. Ordinary lead operations keep their documented effects on linked proposals.
+## Areas awaiting MCP tools
 
-Before a change, identify the workspace and exact record. When names match more than one record, ask the user to choose using the least personal information needed. Report what the saved result establishes. If a write times out, check the record before considering another write. If the result is still uncertain, say so.
+These empty references reserve a home for future tools. Use the corresponding CRM screen for these areas today.
+
+| Reference | Responsibility |
+| --- | --- |
+| [Dashboard](references/dashboard.md) | Dashboard reports and performance metrics. |
+| [Bookings](references/bookings.md) | Booking management, supplier confirmations and vouchers. |
+| [News](references/news.md) | Workspace news and announcements. |
+| [Workflow editor](references/workflow-editor.md) | Authoring workflow definitions. |
+| [Automations](references/automations.md) | Configuring triggers and scheduling workflows. |
+| [Web forms](references/web-forms.md) | Creating and managing enquiry forms and widgets. |
+| [Custom proposal domains](references/custom-domains.md) | Configuring and verifying a workspace's proposal domain. |
+| [Payments](references/payments.md) | Managing workspace payment accounts and payment integrations. |
+| [Permissions](references/permissions.md) | Defining role permissions. Member role assignments are covered in Workspace and settings. |
+| [General settings](references/general-settings.md) | Managing tags, onboarding status, and age and rating thresholds. |
+
+**Maintaining this index.** Link every file under `references/` here with a one-line description of its responsibility, including empty placeholders. Update the entry whenever you add, rename, move or change a reference. Keep tool lists and procedures in the owning reference.

@@ -1,5 +1,8 @@
 # Client folder operations
 
+Keep supplier prices, documents, customer identifiers and files within the customer-selected destination and connected CRM. Use the host’s supported file/document tools or the included local helpers for file handling. No network service is required for local preparation.
+Use this guide to select and reuse the customer’s delivery folder.
+
 ## Resolve and bind the client first
 
 1. Resolve the requested Google Drive folder or the local directory supplied by the customer.
