@@ -12,7 +12,7 @@ description: Import reviewed supplier rates into MeisterCRM and verify the saved
 | [Approval gates](references/approval-gates.md) | Read first for workspace and permission checks, import approval, and removals of owned or shared records. |
 | [Client folder operations](references/general/client-folder-operations.md) | Identify the customer’s folder, keep files private, and deliver verified property files. |
 | [Connected catalog workflow](references/catalog-workflow.md) | Start from reviewed rates, match catalog masters, resolve questions, resume held work, import rates and attach source PDFs. |
-| [Upload photos and contract files](references/catalog-uploads.md) | Send catalog and destination photos, PDFs and workbooks, check their limits and photo compression, and verify or retry uploads. |
+| [Upload photos and contract files](references/catalog-uploads.md) | Upload catalog gallery and destination slot photos, PDFs and workbooks. Check size limits, compression and saved file IDs. |
 | [Saved corrections](references/saved-corrections.md) | Compare a source clause with the saved room and age rows and reconstruct the party total. |
 | [Flight updates and checks](references/flights/live-updates-and-checks.md) | Amend flight contracts, attach source PDFs, and check saved fares against buying prices. |
 

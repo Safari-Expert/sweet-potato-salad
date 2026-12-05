@@ -5,7 +5,7 @@
 | `describe_catalog_type` | Choose the [record kind](item-types.md) and look up its current writable fields. |
 | `list_catalog_items`, `get_catalog_item` | Search by kind, optional `query` and `offset` and include the hotel’s `parent_id` for room lists. Read the matched ID and establish whether the workspace owns the item. |
 | `create_catalog_item`, `update_catalog_item` | Send the intended `fields`. Supply the hotel’s `parent_id` for a new room or the item’s `id` for an update. Read back the saved fields. |
-| `attach_catalog_image` | Append one verified picture to an activity, hotel, room or transfer and confirm its returned file ID in the gallery. |
+| `attach_catalog_image` | Append a picture to an activity, flight, hotel, room or transfer gallery. For a country or location choose a destination slot. Verify the returned file ID. |
 | `delete_catalog_item` | Apply the [deletion gate](../approval-gates.md) for the item and affected children, then verify the removal. |
 
 ## Find, create or edit
@@ -26,8 +26,8 @@ Use the owning hotel’s `ai_source.ai_comment` for the specific unanswered cont
 
 1. Write verified, customer-facing text in every language required. Count **200–300 characters inclusive excluding whitespace** per description, including punctuation. For plain text, use `len("".join(description.split()))`.
 2. Find an image of the specific item or room type from the operator, supplier or an appropriately licensed source. Retain required attribution. For an unnamed demo service, label an illustrative picture when appropriate.
-3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. The photo can be up to **10 MiB** before base64 encoding. The backend compresses JPEG and PNG using the catalog drawer’s WebP settings. For a room use the room ID. The tool appends the image and preserves the cover. For country or location pictures use [destination slots](../destination-setup.md). For other kinds, identify the outstanding picture and the CRM gallery when available.
-4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `hotel_photo_id`, `room_images` or `transfer_photo_id`, respectively. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
+3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. Activity, flight, hotel, room and transfer gallery photos can be up to **10 MiB** before base64 encoding. The backend compresses JPEG and PNG using the catalog drawer’s WebP settings and appends the image, preserving the cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
+4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `airline_photo_id`, `hotel_photo_id`, `room_images`, `transfer_photo_id` or the selected destination slot. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
 
 ## Remove an item
 

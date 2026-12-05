@@ -10,9 +10,15 @@
 
 1. Read the saved proposal and check that the [lead](lead.md) has the intended travelers. Record the current revision and compare existing dated and global items with the requested plan.
 2. Build the entire `items` array in itinerary order. Use `day` starting at 1 and an inclusive `end_day` for a multiday service. Preserve free days in the Draft duration. Reserve day 0 for a whole-trip `addon`. Supported types are `hotel`, `activity`, `taxi_transfer`, `standart_transfer` (API spelling), `flight`, `addon` and `location`.
-3. Set `master_record_ids` to distinct positive catalog IDs per selection. For a hotel use room IDs and the chosen meal plan in `price_type`. For transfers, match the endpoints and contract type. Use contracted flights, and match the fee for a chargeable location. Omit `traveler_ids` for the whole party, or supply distinct participating travelers from this lead. Submit 1–1,000 selections with at most 100 IDs per selection and 1,000 dated selections after expanding IDs and service days.
+3. Set `master_record_ids` to distinct positive catalog IDs per selection. For a hotel use room IDs and the chosen meal plan in `price_type`. For a chargeable location match the fee. For transport follow [flight and transfer selections](#flight-and-transfer-selections). Omit `traveler_ids` for the whole party, or supply distinct participating travelers from this lead. Submit 1–1,000 selections with at most 100 IDs per selection and 1,000 dated selections after expanding IDs and service days.
 4. Call `set_draft_itinerary` with `proposal_id`, the saved `revision` as `expected_revision`, and the complete plan. For a populated Draft, follow [Approval gates](approval-gates.md) before setting `replace_existing`. Replacement rebuilds every row with new identities and loses previous row edits, manual prices and allocations, including for services selected again. A retained voucher cancellation blocks replacement.
 5. Read the saved proposal again. Compare dated and global items, participating travelers, service placement and the customer total in quote currency. On a conflict or uncertain save, reread before further changes. For a pricing rejection, use the reported item and date to check rates, room or vehicle, traveler ages, party size, location and currency. An empty Draft’s zero total cannot verify a priced itinerary.
+
+### Flight and transfer selections
+
+Resolve the actual endpoints in the workspace catalog. For a taxi or flight, the rate uses `src_location_id` and `dest_location_id`. The timeline selection uses `src_location_id` and `dst_location_id`. Verify the direction on the saved contract, including the return leg. Keep the origin and arrival location cards in travel order so the route can be checked on the map.
+
+For `type: "flight"`, create the fare under the flight master and use the fare's positive `contract_group` in the timeline's `master_record_ids`. Read it back and match its route, departure/arrival times, operating day and date coverage. A zero-cost demo flight follows the same selection rules. If the necessary details are missing, use the [dated flight placeholder](catalog/demo-itinerary-items.md) and flag the outstanding details. A `self_book` flight cannot be saved through `set_draft_itinerary`.
 
 ## Recalculate, reallocate and preview party sizes
 
