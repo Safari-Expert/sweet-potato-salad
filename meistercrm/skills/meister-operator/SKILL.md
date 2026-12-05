@@ -1,6 +1,6 @@
 ---
 name: meister-operator
-description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Onboard a tour operator from a published trip and verify a demo quote.
+description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Build a sample itinerary or proposal from a website and verify its services and demo quote.
 ---
 
 # Meister Operator
@@ -24,21 +24,21 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 
 | Reference | What it covers |
 | --- | --- |
-| [Proposal menu](references/proposal.md) | Find proposals, create a blank or template-based Draft, open its editor and save reusable templates. |
+| [Proposal menu](references/proposal.md) | Create blank or template-based Drafts with the right branding and price visibility for the lead, find proposals and save templates. |
 | [Themes and presentation](references/themes.md) | Proposal theme, header, detail cards, footer, destination content, inclusions and exclusions. |
-| [Itinerary and quotation](references/itinerary.md) | Build and verify a Draft timeline and quote. Find calculation, reallocation and Paximize actions. |
-| [Website itinerary and customer onboarding](references/website-itinerary.md) | Take an operator from a published tour or brochure to a branded workspace and verified demo proposal. |
+| [Itinerary and quotation](references/itinerary.md) | Save and verify dated services, flight and transfer routes, and quotation totals. Find recalculation, reallocation and Paximize actions. |
+| [Website itinerary and customer onboarding](references/website-itinerary.md) | Build a service-by-service sample from a website or brochure. Verify the timeline, route, overnight stays and departure day. |
 
 ## Destinations and catalog
 
 | Reference | What it covers |
 | --- | --- |
-| [Destination setup](references/destination-setup.md) | Resolve countries and stops, initialize destination details and verify text and pictures. |
+| [Destination setup](references/destination-setup.md) | Resolve countries and stops, initialize destination details and verify text and named photo slots. |
 | [Catalog item types](references/catalog/item-types.md) | Identify the catalog type, parent and writable fields for each service. |
-| [Catalog records](references/catalog/master-records.md) | Find and maintain properties, rooms, activities, fleets, suppliers and descriptions, and upload photos within the gallery limit. |
+| [Catalog records](references/catalog/master-records.md) | Maintain catalog masters and descriptions, and upload and verify activity, flight, hotel, room, transfer and destination pictures. |
 | [Catalog contracts](references/catalog/contracts.md) | Inspect and maintain individual supplier rates and their coverage. |
 | [Catalog imports and exports](references/catalog/import-export.md) | Stage and validate a workbook, import reviewed rates, attach a contract PDF or export catalog data. |
-| [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Match or create catalog items and illustrative rates for a demo tour. |
+| [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Match rooms, transport, activities and add-ons, source their photos and flag zero-cost demo rates with AI Blockers. |
 
 ## Areas awaiting MCP tools
 

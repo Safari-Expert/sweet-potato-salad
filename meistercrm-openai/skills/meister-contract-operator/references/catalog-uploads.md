@@ -6,8 +6,8 @@ Start with the exact catalog master and the source file. For a licensed website 
 
 | Asset | MCP call and input | Limits and checks |
 | --- | --- | --- |
-| Catalog gallery photo | Call `attach_catalog_image` for a hotel, room, activity or transfer. Set `contract_workflow: true` and send one complete data URI in `image_data`. | JPEG, PNG or WebP, up to **10 MiB** (10,485,760 bytes) before base64 encoding. Send the original if it fits. The catalog drawer’s backend compressor converts JPEG and PNG to 800-pixel-wide WebP at quality 75. Existing WebP bytes pass through. |
-| Destination photo | Call `attach_destination_image` with the country or location ID, its named slot and one complete data URI in `image_data`. Set `contract_workflow: true` for a location in a contract workflow. Omit it for a country. | JPEG, PNG or WebP, up to 5 MiB decoded and 32 million pixels. |
+| Catalog gallery photo | Call `attach_catalog_image` for a hotel, room, activity, flight or transfer. For a flight, use the airline master ID and verify `file_id` in `airline_photo_id`. Set `contract_workflow: true` and send one complete data URI in `image_data`. | JPEG, PNG or WebP, up to **10 MiB** (10,485,760 bytes) before base64 encoding. Send the original if it fits. The catalog drawer’s backend compressor converts JPEG and PNG to 800-pixel-wide WebP at quality 75. Existing WebP bytes pass through. |
+| Destination photo | Call `attach_catalog_image` or `attach_destination_image` with the country or location ID, its named slot and one complete data URI in `image_data`. Set `contract_workflow: true` for a location in a contract workflow. Omit it for a country. | JPEG, PNG or WebP, up to 5 MiB decoded and 32 million pixels. |
 | Original contract PDF | `stage_catalog_contract_file` with the plain filename and standard base64 in `content_base64`. | Up to 5 MiB. The decoded original must start with `%PDF-`. |
 | Reviewed rate workbook | Stage the final XLSX using the same filename and base64 fields. | Up to 8 MiB at staging. Validation applies the size limit for the target catalog kind. Preserve both the Contracts and Original sheets. |
 
