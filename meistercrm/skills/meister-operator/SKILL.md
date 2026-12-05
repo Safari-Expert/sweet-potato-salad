@@ -26,19 +26,19 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 | --- | --- |
 | [Proposal menu](references/proposal.md) | Create blank or template-based Drafts with the right branding and price visibility for the lead, find proposals and save templates. |
 | [Themes and presentation](references/themes.md) | Proposal theme, header, detail cards, footer, destination content, inclusions and exclusions. |
-| [Itinerary and quotation](references/itinerary.md) | Save and verify dated services, flight and transfer routes, and quotation totals. Find recalculation, reallocation and Paximize actions. |
-| [Website itinerary and customer onboarding](references/website-itinerary.md) | Build a service-by-service sample from a website or brochure. Verify the timeline, route, overnight stays and departure day. |
+| [Itinerary and quotation](references/itinerary.md) | Group multiday reservations, verify booking IDs, transport routes and totals. Find recalculation, reallocation and Paximize actions. |
+| [Website itinerary and customer onboarding](references/website-itinerary.md) | Build a service-by-service sample from a website or brochure. Use supplied photos and verify the timeline, route, stays and departure day. |
 
 ## Destinations and catalog
 
 | Reference | What it covers |
 | --- | --- |
-| [Destination setup](references/destination-setup.md) | Resolve countries and stops, initialize destination details and verify text and named photo slots. |
+| [Destination setup](references/destination-setup.md) | Distinguish geographic stops from accommodation, initialize destination details and verify text and photos. |
 | [Catalog item types](references/catalog/item-types.md) | Identify the catalog type, parent and writable fields for each service. |
-| [Catalog records](references/catalog/master-records.md) | Maintain catalog masters and descriptions, and upload and verify activity, flight, hotel, room, transfer and destination pictures. |
+| [Catalog records](references/catalog/master-records.md) | Write and measure localized descriptions, choose distinct pictures and verify saved catalog galleries. |
 | [Catalog contracts](references/catalog/contracts.md) | Inspect and maintain individual supplier rates and their coverage. |
 | [Catalog imports and exports](references/catalog/import-export.md) | Stage and validate a workbook, import reviewed rates, attach a contract PDF or export catalog data. |
-| [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Match rooms, transport, activities and add-ons, source their photos and flag zero-cost demo rates with AI Blockers. |
+| [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Prepare demo services, verify hotel and room galleries, set illustrative room rates and record missing supplier terms. |
 
 ## Areas awaiting MCP tools
 
