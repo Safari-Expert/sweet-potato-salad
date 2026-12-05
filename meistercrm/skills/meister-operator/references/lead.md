@@ -24,7 +24,7 @@ For every create request, compare the supplied email and full name with the conn
 
 For a represented lead, set `fields.represented` to the JSON boolean `true` and copy the **entire selected workspace entry** into `fields.metadata.agent_ref`, including `agent_name`, `agent_email`, `agent_phone` and the complete saved `agent_logo` and `agent_avatar` objects when present. Keep the inquiry’s contact details in `fields.contact`. Verify the saved lead’s representation and representative after creation.
 
-Current MCP workspace reads omit the agency list. Use a saved reference supplied from the same workspace when available. If representation is requested or suspected and the reference is unavailable, obtain the saved entry or select it in the CRM Lead drawer before creating the lead. For an ordinary inquiry with no agency signal, proceed directly. An unavailable list is not evidence that a lookup found no match.
+Use `get_my_tenant` to look up contacts in `agency_ref` when the connection can read them. It returns contact details and the saved IDs and URLs for logos and avatars. If representation is requested or suspected and you need the full saved entry, obtain it from the same workspace or select it in the CRM Lead drawer before creating the lead. For an ordinary inquiry with no agency signal, proceed directly. Treat an unavailable list as an incomplete lookup.
 
 ## Build the traveler roster before creating a lead
 

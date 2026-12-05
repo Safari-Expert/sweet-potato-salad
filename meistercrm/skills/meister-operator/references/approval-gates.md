@@ -8,7 +8,7 @@ Identify the workspace, exact target and effect. For these actions, obtain the u
 
 | MCP action | What the user approves |
 | --- | --- |
-| `update_my_tenant` | Current and proposed workspace brand fields, first billing address line or country additions. Identify a palette or wide-logo replacement explicitly. See [Workspace and Settings](workspace-and-settings.md). |
+| `update_my_tenant` | Current and proposed workspace brand fields, first billing address line, country additions or a new Agency Reference. For an agency addition, identify the contact and the phone and logo to save when supplied. Identify a workspace palette or wide-logo replacement explicitly. See [Workspace and Settings](workspace-and-settings.md). |
 | `update_my_profile`, `update_member_role` | Connected workspace, person, current and proposed profile values or member role. Describe the resulting access for a role change. |
 | `invite_workspace_member` | Workspace and exact invitation email. Check seats when available. The CRM may send an invitation. |
 | `delete_lead` | Exact lead, name and ID. The CRM soft-deletes the lead and associated tasks and removes its document files. See [Leads](lead.md). |
