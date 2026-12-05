@@ -6,6 +6,7 @@ Use the connected workspace ID and identify the person or setting before making 
 | --- | --- | --- |
 | Account | `get_workspace_settings`, `update_my_profile` | Read the signed-in profile. Send the approved changes to `first_name`, `last_name`, `phone`, `language` or `timezone_utc`. Use the CRM time-zone value. Read back the changed fields. |
 | Brand Kit and workspace name | `get_my_tenant`, `preview_website_brand`, `update_my_tenant` | Read the current branding and use the website preview for a brand import. Apply the approved fields below. |
+| Brand Kit → Agency References | `get_my_tenant`, `update_my_tenant` | Find a saved agency contact by email or add an external agent with its own logo. |
 | Enabled countries | `list_countries`, `search_global_countries`, `update_my_tenant` | Find each missing country by name or ISO code. Pass its ID in `add_country_ids` and verify the additions with `list_countries`. Existing countries are retained. Continue with the [destination guide](destination-setup.md) for places, descriptions and pictures. |
 | Proposal defaults | `get_workspace_settings`, `get_proposal_creation_context` | The first reads base currency, quote currency and proposal margin. The second reads the defaults and options used to create a Draft. To change workspace defaults, open **Settings → Proposal**. For a single Draft see [Proposal](proposal.md) and [Themes](themes.md). |
 | Subscription and members | `get_workspace_seats`, `list_workspace_members`, `invite_workspace_member`, `update_member_role` | Check capacity, identify a member, request an invitation or change a role as described below. |
@@ -27,7 +28,17 @@ Call `update_my_tenant` with the approved `workspace_id`, `confirmed: true` and 
 | `supplier_address_line1` | First billing address line, when specifically included in the requested change. |
 | `add_country_ids` | Global country IDs to enable. |
 
-**Agency References** are edited in **Settings → Brand Kit → Agency References**. MCP exposes no read or write action for these entries. Use Brand Kit for short-logo and avatar uploads as well.
+Use Brand Kit for workspace short-logo and avatar uploads.
+
+## Agency References
+
+For **Settings → Brand Kit → Agency References → Add agent**, read `agency_ref` from `get_my_tenant` when available. Match the complete email address, ignoring case and surrounding whitespace. Two contacts can share the same domain.
+
+Call `update_my_tenant` with the approved `workspace_id`, `confirmed: true` and an `add_agency_reference` object. Include `agent_name` and `agent_email`. For a published business contact, use its listed phone number in the optional `agent_phone`.
+
+To include the agency's logo, obtain its PNG or SVG file and send a base64 data URI in `add_agency_reference.agent_logo.file_data`. Use `data:image/png;base64,` or `data:image/svg+xml;base64,` followed by the encoded file. The limit is 1 MiB before encoding. The tenant stores the uploaded logo with the agency contact.
+
+Verify the saved name, email, phone and uploaded logo's `file_id` in the returned `agency_ref`. After an uncertain response, look up the complete email before retrying. If the email already belongs to an entry with different details, review that entry in **Brand Kit → Agency References**.
 
 ## Subscription and members
 

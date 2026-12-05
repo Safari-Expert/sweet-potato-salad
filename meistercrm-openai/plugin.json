@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meistercrm",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Operate MeisterCRM and prepare supplier contracts for your travel catalog.",
   "author": {
     "name": "MeisterCRM"

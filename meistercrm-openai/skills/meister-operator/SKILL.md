@@ -11,7 +11,7 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 
 | Reference | What it covers |
 | --- | --- |
-| [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, profile, members, seats, Brand Kit and the MCP functions available in Settings. |
+| [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, profile, members, seats, Brand Kit and external agency contacts and logos in Agency References. |
 | [Integrations](references/integrations.md) | Connect a client, select MCP permissions and check workspace access. |
 | [Pipeline](references/pipeline.md) | Find leads by stage and move a lead through the pipeline. |
 | [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives, handle shared email domains and build traveler rosters with trip-based birth dates. |
