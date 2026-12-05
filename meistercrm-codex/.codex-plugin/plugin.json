@@ -1,6 +1,6 @@
 {
   "name": "meistercrm",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Connect MeisterCRM to work with leads, communication, tasks, proposals, catalog and workspace settings using the permissions you select.",
   "author": {
     "name": "MeisterCRM"

@@ -14,6 +14,14 @@
 4. Call `set_draft_itinerary` with `proposal_id`, the saved `revision` as `expected_revision`, and the complete plan. For a populated Draft, follow [Approval gates](approval-gates.md) before setting `replace_existing`. Replacement rebuilds every row with new identities and loses previous row edits, manual prices and allocations, including for services selected again. A retained voucher cancellation blocks replacement.
 5. Read the saved proposal again. Compare dated and global items, participating travelers, service placement and the customer total in quote currency. On a conflict or uncertain save, reread before further changes. For a pricing rejection, use the reported item and date to check rates, room or vehicle, traveler ages, party size, location and currency. An empty Draft’s zero total cannot verify a priced itinerary.
 
+### One reservation across several days
+
+For the same daily vehicle, room stay, dated add-on or location fee, send one selection in `set_draft_itinerary.items` with `day` and inclusive `end_day`. For example, a vehicle retained from day 1 through day 4 uses one `standart_transfer` selection with `day: 1, end_day: 4`. Three consecutive room nights use days 1–3 even when checkout is on day 4. Keep separate reservations, point-to-point taxis and day-zero global add-ons separate.
+
+The calculator starts a new booking group for each selection. Sending four one-day selections in the same tool call creates separate reservations. Reopen the Draft and check the same nonempty `booking_id` on all expected dates for that service and allocation.
+
+For a reservation with gaps, send the first service day in `day` and the later service days in `additional_days`, in increasing order. Omit `end_day`. For example, `day: 1, additional_days: [3, 5]` prices the same service on days 1, 3 and 5 under one booking ID. Check that days 2 and 4 have no row for that reservation. If the connected tool predates `additional_days`, use the CRM editor’s multiday selection for skipped dates.
+
 ### Flight and transfer selections
 
 Resolve the actual endpoints in the workspace catalog. For a taxi or flight, the rate uses `src_location_id` and `dest_location_id`. The timeline selection uses `src_location_id` and `dst_location_id`. Verify the direction on the saved contract, including the return leg. Keep the origin and arrival location cards in travel order so the route can be checked on the map.
