@@ -1,6 +1,11 @@
 # Individual catalog contracts
 
-Read [Approval Gates](../approval-gates.md) at the start of every run. Use this page for a dated rate, supplement, fare or fee under a catalog item. Use `list_catalog_contracts` for the parent item and `get_catalog_contract` with `kind`, `parent_id` and `contract_id` for the exact rate. Use `describe_catalog_type` for the available rate fields. If the required tool is unavailable, open the item in **Catalog** and use **Contracts**. For a room rate, select the hotel and then its room.
+| MCP tool | How to use it |
+| --- | --- |
+| `describe_catalog_type` | Read the writable rate fields for the parent kind. |
+| `list_catalog_contracts`, `get_catalog_contract` | List by `kind` and `parent_id`. Add `contract_id` to read the exact rate. A room rate belongs to its room. |
+| `create_catalog_contract`, `update_catalog_contract` | Send the parent and intended rate fields. For a change to an existing row include its ID and send only changed fields. |
+| `delete_catalog_contract` | Identify the row, parent and resulting gap. Apply the [deletion gate](../approval-gates.md) before removing it. |
 
 ## Identify the rate
 
@@ -21,10 +26,7 @@ For hotel rates, follow the [hotel contract review and pricing notes](master-rec
 
 ## Change and verify
 
-- **Read.** Open the rates for the identified parent. If multiple rows match the request, show the differences and resolve which ones the user means.
-- **Create with `create_catalog_contract`.** Add the intended dates, terms and cost under that parent. Check existing rows for overlapping terms. Save and find the new row again under the same item.
-- **Edit with `update_catalog_contract`.** Open the matched row, change only the requested fields and save. Reopen it and verify both the changed terms and the adjacent rates.
-- **Delete with `delete_catalog_contract`.** Identify each selected row, its parent and the coverage that will disappear. Follow the deletion gate before removing it. Reload the parent's rates and confirm the other rows remain.
+Check for exact matches, overlaps and ambiguous rows before writing. After saving, reread the affected rate and verify neighboring coverage. For a supplier-contract workflow, use `contract_workflow: true` on supported writes so the CRM records the connected application and update time on the owning master.
 
 **Example.** If the user changes July's price and the existing season covers June through August, updating the whole row would change three months. Identify how to preserve June and August at their original terms without gaps or overlapping July rates. Retain age, party-size and supplement conditions. If the change requires deleting the old row, obtain approval for that effect. Verify coverage immediately before, during and after July. If the available tools cannot safely complete the split, direct the user to the Contracts tab.
 

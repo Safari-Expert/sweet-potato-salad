@@ -5,33 +5,28 @@ description: Import reviewed supplier rates into MeisterCRM and verify the saved
 
 # Meister Contract Operator
 
-Use this skill when a customer has prepared rates or wants to operate on an existing catalog. To derive rates from source documents, use **Meister PDF to Contract** first. Start with the intended workspace and record, the specific changes requested and the available evidence. For rate imports, use the reviewed workbook. Apply the customer’s selected tariff regardless of the company named on the source or its signature status.
+## Contract operations
 
-## Approval gates
+| Reference | What it covers |
+| --- | --- |
+| [Approval gates](references/approval-gates.md) | Read first for workspace and permission checks, import approval, and removals of owned or shared records. |
+| [Client folder operations](references/general/client-folder-operations.md) | Identify the customer’s folder, keep files private, and deliver verified property files. |
+| [Connected catalog workflow](references/catalog-workflow.md) | Start from reviewed rates, match catalog masters, resolve questions, resume held work, import rates and attach source PDFs. |
+| [Upload photos and contract files](references/catalog-uploads.md) | Upload catalog gallery and destination slot photos, PDFs and workbooks. Check size limits, compression and saved file IDs. |
+| [Saved corrections](references/saved-corrections.md) | Compare a source clause with the saved room and age rows and reconstruct the party total. |
+| [Flight updates and checks](references/flights/live-updates-and-checks.md) | Amend flight contracts, attach source PDFs, and check saved fares against buying prices. |
 
-Check the workspace, requested action and current permissions at the start of every run, including reads. A read, file validation or explicitly requested routine update can proceed within that scope.
+## Hotel catalog
 
-- Before committing an import, show the exact validated file, language, catalog type, workspace, target records, proposed changes and warnings. Wait for explicit approval. If the file, target or effects change, validate again and obtain approval for the revised import.
-- Before removing a record, rate, saved gallery entry or shared access, identify the owner, parent, IDs, affected children and any gap in coverage. Explain whether the operation deletes an owned record or removes it from this workspace. Obtain approval for the actual removal, including any removal caused by replacing a list.
-- Apply approval only to the action or batch the user reviewed. Stop the write if the user declines or cancels. For CRM operations outside supplier contracts, use **Meister Operator** and its Approval Gates.
+| Reference | What it covers |
+| --- | --- |
+| [Catalog reconciliation](references/hotels/catalog-reconciliation.md) | Compare prepared hotel and room records with existing catalog coverage before writes and at handoff. |
+| [Catalog review](references/hotels/catalog-review.md) | Record blocking questions on the owning hotel, apply customer answers and preserve evidence on the workbook. |
+| [Profile upload](references/hotels/profile-upload.md) | Prepare licensed images and multilingual descriptions, save rooms and rates, attach sources, and verify buying prices. |
+| [Rate-year availability](references/hotels/rate-year-availability.md) | Choose year tags from priced periods, operating seasons and supplier editions. |
+| [Completion gates](references/hotels/completion-gates.md) | Track evidence, scope exceptions, and the checks required to report an upload or correction complete. |
+| [Verification tools](references/hotels/verification-tools.md) | Compare prepared and saved hotel rates and check representative buying prices with the bundled helpers. |
+| [Catalog cleanup](references/hotels/client-hotel-catalog-cleanup.md) | Scope an authorized hotel cleanup, distinguish owned and shared records, and verify each removal. |
+| [Upload timing](references/hotels/upload-timing.md) | Measure and compare elapsed time for hotel uploads. |
 
-Keep supplier prices, documents, customer identifiers and files within the customer-selected destination and connected CRM. Use the host’s supported file/document tools or the included local helpers for file handling. No network service is required for local preparation. Use [client folder operations](references/general/client-folder-operations.md) to select and reuse the customer’s delivery folder.
-
-## Operate on the catalog
-
-1. Resolve the catalog master, including spelling variants, location, currency and service/room identity through connected MeisterCRM search and owner catalog list. Create an identifiable missing master even when an individual rate needs clarification. Keep separate properties, routes, editions and currencies distinguishable. Use `ai_source.ai_comment` only for a concise question that blocks the work. After applying and verifying a customer's answer in `ai_source.ai_solution`, preserve the answer and set `ai_comment` to the next blocking question or `""` if none remain. Summarize only pricing adjustments or rules the contract rows cannot apply in hotel `notes`. Record the basis for calculated rates on `Original`. Follow the [master review workflow](references/catalog-workflow.md#review-on-the-master).
-2. Apply [the connected import workflow](references/catalog-workflow.md). When a blocker clears, [resume the authorized upload](references/catalog-workflow.md#resume-an-upload-after-a-blocker-clears) from its last verified step and complete every applicable checking gate. Import distinct new rows that are unambiguous; skip existing exact matches. Use the single-contract update for a positively matched correction. Re-read changed masters, attachments and affected contracts. Report counts for created, imported, corrected, duplicate and held rows, property links and the exact outstanding question for each affected master.
-
-## Select the operation
-
-- [Connected MeisterCRM workflow](references/catalog-workflow.md)
-- [Hotel catalog reconciliation](references/hotels/catalog-reconciliation.md)
-- [Review questions on the owner master](references/hotels/catalog-review.md)
-- [Hotel profile upload](references/hotels/profile-upload.md)
-- [Hotel rate-year availability](references/hotels/rate-year-availability.md)
-- [Hotel batch completion gates](references/hotels/completion-gates.md)
-- [Verify a saved correction](references/saved-corrections.md)
-- [Hotel coverage and buying-price tools](references/hotels/verification-tools.md)
-- [Flight contract updates and checks](references/flights/live-updates-and-checks.md)
-- [Customer-authorized hotel catalog cleanup](references/hotels/client-hotel-catalog-cleanup.md)
-- [Compare hotel upload times](references/hotels/upload-timing.md)
+**Maintaining this index.** Link every file under `references/` here with a one-line description of its responsibility, including empty placeholders. Update the entry whenever you add, rename, move or change a reference. Keep tool lists and procedures in the owning reference.

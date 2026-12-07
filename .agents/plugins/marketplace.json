@@ -8,7 +8,7 @@
       "name": "meistercrm",
       "source": {
         "source": "local",
-        "path": "./meistercrm-openai"
+        "path": "./meistercrm-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

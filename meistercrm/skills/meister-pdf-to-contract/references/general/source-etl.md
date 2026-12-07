@@ -1,6 +1,6 @@
 # Source documents to prepared rate workbooks
 
-Use this workflow for every supported contract type. Follow the guide for each item type for its pricing model. Use this guide for extraction, provenance, conversion and delivery.
+Use this workflow to turn the supplier’s current terms into traceable, import-ready rates. Begin with the supplied source and amendments, the requested rate scope, validity window and destination. Use the [hotel](../hotels.md), [activity, transfer and flight](../transport-activities.md), or [location and add-on](../locations-addons.md) overview and the detailed workflow for each selected family. Apply the [rule precedence](rule-ownership.md) to source interpretation.
 
 ## Establish the conversion contract
 
@@ -14,9 +14,11 @@ Use the target template for field names, order, and serialization. Use the suppl
 
 ## Extract with traceable coverage
 
+Inventory source editions, printed and physical PDF page numbers, suppliers, properties, services, currencies, eligibility, geography and effective dates. Identify shared terms before splitting a multi-property PDF. Record the exact commercial scope of each table. See [supplier evidence and lodge folders](../delivery.md).
+
 For hotel batches, use the [source inventory and PDF cache](../hotels/preparation-tools.md#1-inventory-and-cache-pdf-extraction) to reuse unchanged page extraction. Keep the following visual and semantic checks: a cache hit is not evidence that a contract was studied or is applicable to this client.
 
-1. Inventory each source, its date/version, pages/sheets, and selected template. For a PDF, inspect whether it has real text or scanned images. Read scanned pages with OCR and verify the rendered original.
+1. Inventory each source, its date/version, pages/sheets, and selected template. For a PDF, inspect whether it has real text or scanned images. Read scanned pages with OCR and verify the rendered original, especially numbers, signs, dates and table footnotes.
 2. Extract text/tables. Visually check multi-column tables, merged headings, continuation pages, footnotes, decimal separators, season boundaries, superscripts, and rate labels. OCR uncertainty belongs in a working exception list, not a guessed cost.
 3. Carry supplier sheet/page/row references into an intermediate ledger. Useful fields are source, locator, product, route/location/room, rate basis, currency, tax/inclusion basis, eligibility, pax/age bands, validity, interpretation status, and intended output row. These are working fields, not CSV columns.
 4. Separate repeated page headers and prose from data. Join wrapped descriptions without joining adjacent products. Expand merged labels only over their actual table scope. Preserve meaningful zero, blank, unavailable, and not-applicable distinctions.
@@ -64,6 +66,8 @@ When asked to correct a file, preserve unrelated fields and compare before/after
 A requested year rollover changes only the specified validity values; preserve month/day and other fields when the user says “same.” Handle leap-day collisions explicitly. Check that different seasons/years do not collapse into overlapping or differently priced duplicates. Extending a draft's dates does not establish supplier validity for the next year; state when supplier renewal is unverified.
 
 ## One maintained XLSX per scope
+
+Model payable rows using the exact ordered headers in `assets/templates/`. Keep the source measurements, quoted amounts and page references alongside each row in the evidence sheet. Derive original, TDL and final amounts before import. Use the [portable helpers](../local-tools.md) to prepare the lodge PDF and workbook.
 
 Maintain exactly two sheets, `Contracts` first and `Original` second. Use literal payable values on the first. Preserve source quotes, units, locators, calculations, TDL status and held evidence on the second. Update the same workbook in place.
 

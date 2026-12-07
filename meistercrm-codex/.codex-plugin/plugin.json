@@ -1,0 +1,28 @@
+{
+  "name": "meistercrm",
+  "version": "0.4.8",
+  "description": "Connect MeisterCRM to work with leads, communication, tasks, proposals, catalog and workspace settings using the permissions you select.",
+  "author": {
+    "name": "MeisterCRM"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MeisterCRM",
+    "developerName": "MeisterCRM",
+    "category": "Productivity",
+    "shortDescription": "Manage travel leads and prepare supplier rates.",
+    "longDescription": "Work in your connected MeisterCRM account. Find leads and proposals, manage tasks and catalog records, and prepare supplier contracts for review and import. Available actions depend on your workspace access.",
+    "websiteURL": "https://www.meistercrm.com/en",
+    "supportURL": "https://www.meistercrm.com/en/contact",
+    "privacyPolicyURL": "https://www.meistercrm.com/en/privacy",
+    "termsOfServiceURL": "https://www.meistercrm.com/en/terms",
+    "logo": "./assets/meistercrm.png",
+    "composerIcon": "./assets/meistercrm.png",
+    "defaultPrompt": [
+      "Which MeisterCRM workspace am I connected to?",
+      "Find my open leads and summarize the next steps.",
+      "Prepare the rates in my supplier contract for review."
+    ]
+  }
+}

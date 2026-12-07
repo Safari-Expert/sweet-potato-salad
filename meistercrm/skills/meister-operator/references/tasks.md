@@ -1,18 +1,14 @@
 # Tasks
 
-[Skill index](../SKILL.md) · [Approval Gates](approval-gates.md)
+| Tool | How to use it |
+| --- | --- |
+| `list_tasks` | Select a `lead_id` or `agent_id`. With neither, the list defaults to the connected agent. Set `include_resolved: true` for closed tasks and pass `next_offset` as `offset` for the next page. |
+| `get_task` | Read an active or resolved task by `task_id`. Match its lead, assignee, message and due date before editing. |
+| `list_task_types` | Look up the workspace’s task-type IDs and labels. |
+| `create_task` | Send the `lead_id`, `task_msg` and `task_due_date` including the time zone. Add an assignee, task type or priority if requested. |
+| `update_task` | Send the `task_id` and changed fields. Use `clear_due_date: true` or `clear_task_type: true` to clear the respective field. Omit fields to retain them. |
+| `resolve_task`, `reopen_task` | Send the `task_id` to mark an active task resolved or return a resolved task to Active. |
 
-Use `list_tasks` by lead or agent. Include `include_resolved: true` to search closed tasks and continue with `next_offset` when returned. Match the task by message, lead and due date, then use `get_task` with its `task_id`. The following CRM controls are available if a tool is missing.
+Check the saved lead, assignee and due time in the user’s time zone. Creates and updates may notify the assignee or sync a connected calendar. After an uncertain write, read the task or search the lead’s task list before retrying.
 
-| Action | Steps in MeisterCRM | Check |
-| --- | --- | --- |
-| Find a task | Open **Tasks** or the lead’s task overview. Identify it by the lead, assigned agent, message and due date. For a completed task, look in the resolved view. | Confirm the correct task when several have a similar message. |
-| Create with `create_task` | Choose **Add Task** on the board or the **+** in a lead’s task overview. Check the lead and assigned agent, choose the due date and time, enter the message, and choose a task type if needed. Submit the task. | Find the new task on the correct lead. Verify the owner and due time in the intended time zone. |
-| Edit with `update_task` | Open the task card’s **… → Update**, change the intended values and save. The existing task keeps its original lead. | Reopen the task and verify the changed fields. Updates can notify the assigned agent or synchronize a connected calendar. |
-| Complete with `resolve_task` or reopen with `reopen_task` | Choose **… → Resolve** on an active task. Use **Active** on a resolved task to reopen it. | Confirm that it appears in the corresponding view. Resolving a task retains its record. |
-
-If the user asks to delete a task, explain that tasks can only be closed by resolving them. Offer **Resolve** and let the user choose. Standalone task deletion is outside scope even with approval. If the lead is known, give the user its [CRM link](leads.md#find-the-right-lead) to reach the task overview.
-
-For a new task, provide the lead ID, `task_msg` and `task_due_date` including the time zone. Select **Tasks → View** to look up a named task type with `list_task_types`. Select **Create** or **Edit** for the intended change. For an edit, send `task_id` and the requested changes. For an uncertain create or update, search the lead’s tasks first and report any ambiguity.
-
-To remove a due date with `update_task`, send `task_id` and `clear_due_date: true`. To remove the task type, send `task_id` and `clear_task_type: true`. Reread the task to verify that the selected field is empty and that the other field still has its prior value if it was omitted.
+In the CRM, use **Tasks** or the [lead’s](lead.md#find-the-right-lead) task overview. **Add Task** creates a task. The card menu offers **Update** and **Resolve**. For a request to delete a standalone task, explain that the available action is **Resolve**, which retains the record, and let the user choose.

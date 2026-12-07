@@ -2,7 +2,7 @@
 
 ## Resolve and bind the client first
 
-1. Resolve the requested Google Drive folder or the local directory supplied by the customer.
+1. Use the customer's connected Google Drive by default or the local directory they explicitly supply. Resolve the intended Drive folder by ID and check for existing lodge files before creating anything. Ask for the destination only when access or matching is genuinely ambiguous.
 2. Resolve the candidate's actual target and verify its folder identity with available filesystem/Drive metadata. Generated task folders such as `.client-work-YYYYMMDD`, `Client_YYYY-MM-DD`, `_Preparation`, caches and reports are not client roots merely because their names contain a client name. Confirm that the candidate is the actual client folder/shortcut.
 3. Proceed only when the evidence supports at least **95% confidence** that this is the requested client's root. Use the threshold as a decision gate, not a fabricated statistical score. An unambiguous name plus a verified target, or a user-confirmed exact root, supports proceeding. Similar competing names, an unresolved shortcut, or conflicting target identity requires one short confirmation question naming the candidate folder(s) **before client-content reads or any processing/writes**. A previous task's client is not a default.
 4. Record the verified source and delivery folder identity in the private working files.
@@ -10,6 +10,8 @@
 Confirm uncertainty through a concise question such as: “Should I use `<resolved client folder>` for this client?” Continue only work independent of client selection while waiting.
 
 ## Keep client information separate
+
+Keep supplier prices, documents, customer identifiers and files within the customer-selected destination and connected CRM. Use the host’s supported file/document tools or the included local helpers for file handling. Local preparation can run offline.
 
 - Use the selected client's sources, scoped human answers and authorized records for client facts. Reusable business rules, schemas and generic templates come from **Meister PDF to Contract**. Companion skills/tools may handle file mechanics or authorized service execution; they are not permission to bring in another client's information.
 - Never read for reuse, mix, copy, move, derive from or update one client's information in another client's work. This includes rates, PDFs, prepared workbooks, human answers, notes, source mappings, IDs, media, master review comments, receipts, scripts with embedded client data, and remembered facts from other chats or local archives.

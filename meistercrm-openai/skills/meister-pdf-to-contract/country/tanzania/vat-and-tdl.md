@@ -2,6 +2,8 @@
 
 Use this guidance when preparing accommodation rates for a property in Tanzania. Establish the actual island or mainland location before choosing a levy treatment.
 
+For mainland Tanzania, Unguja and Pemba, apply the country rules for inclusions, adjustments and rounding. Check the worked examples under [Reconcile the tariff against the workbook](../../references/hotels/workflow.md#reconcile-the-tariff-against-the-workbook).
+
 ## VAT on the published buying rate
 
 When equivalent eligible STO/NET tables are published with and without VAT, use the VAT-inclusive table. Keep quoted amounts unchanged when only a VAT-exclusive table exists. Preserve the supplier’s VAT wording on `Original`, keep a supplied hotel `tax` field at zero, and make the TDL inclusion decision separately. A generic “tax included” clause alone does not establish that TDL is included. See [hotel VAT, country adjustments and rounding](../../references/hotels.md#vat-country-adjustments-and-rounding).

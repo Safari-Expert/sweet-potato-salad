@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "meistercrm-production": {
+      "type": "http",
+      "url": "https://app.meistercrm.com/mcp",
+      "oauth": {
+        "clientId": "meistercrm-codex",
+        "callbackUrl": "http://127.0.0.1/callback"
+      }
+    }
+  }
+}

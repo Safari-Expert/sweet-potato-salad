@@ -1,6 +1,6 @@
 # Location reference
 
-Use canonical places available to the customer through the connected MeisterCRM tools. When working offline, record unverified matches for later checking.
+Use canonical places available to the customer through the connected MeisterCRM tools. For a connected lookup, verify the target workspace and its read permission before accessing customer records. Authorize live changes separately through **Meister Contract Operator**. If CRM lookup is unavailable, identify the unresolved reference for the operator and continue preparing independently supported rows.
 
 Commercial fares continue to come from the authorized supplier evidence and its applicable validity periods.
 

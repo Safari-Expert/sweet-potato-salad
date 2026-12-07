@@ -2,6 +2,8 @@
 
 Read [completion gates](completion-gates.md) at intake and retain evidence for each selected hotel and room.
 
+For each chosen photo, follow [Upload photos and contract files](../catalog-uploads.md) to transfer the bytes and verify the saved gallery entry.
+
 ## 1. Find property data and pictures
 
 Use media the customer has permission to reproduce. Keep the image’s source and usage basis with the private working evidence. The ability to view a photo does not establish publication rights.
