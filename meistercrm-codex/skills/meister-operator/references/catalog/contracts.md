@@ -22,7 +22,7 @@ For hotel rates, follow the [hotel contract review and pricing notes](master-rec
 | Transfer | Transfer, daily or taxi service, dates, party-size band and cost. Match origin, destination and direction when applicable. |
 | Flight | Airline, origin, destination, departure/arrival times, operating frequency, dates, age band and fare. Several fare rows can belong to one flight service. |
 | Add-on | Add-on, dates, age band, party-size band and cost. Its master sets placement and group/person pricing. |
-| Location or park fee | Location, fee description, dates, per-person or group basis and cost. Person fees can also specify age bands, overnight and camping amounts. Check the location's currency and group-capacity settings. |
+| Location or park fee | Location, fee description, dates, per-person or group basis and cost. New rates default to `min_pax: 1` and `max_pax: 999`. Supply positive bounds for a specific party-size band. Person fees can also specify age bands, overnight and camping amounts. Check the location's currency and group-capacity settings. |
 
 ## Change and verify
 

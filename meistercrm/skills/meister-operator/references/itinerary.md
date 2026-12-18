@@ -6,6 +6,18 @@
 | `list_catalog_items`, `get_catalog_item`, `list_catalog_contracts`, `get_catalog_contract` | Resolve catalog IDs, available rooms, contract dates and rate choices for the services. |
 | `set_draft_itinerary` | Price and save the complete ordered set of catalog selections on an owned Draft. |
 
+## Customer visibility and optional items
+
+Set these booleans independently on each `set_draft_itinerary.items` selection. They apply to each resulting row, including additional days and global add-ons. Read them back with `get_proposal` and carry forward the intended values when rebuilding a Draft.
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `alternative` | `false` | Set to `true` for an optional item excluded from the base quote. |
+| `invisible` | `false` | Set to `true` to hide the item from the customer itinerary. Its cost still contributes to the quote unless it is optional. |
+| `map` | `true` | Set to `false` to omit the item from the customer map. A hidden item can still have a map pin. Optional items and standard transfers are excluded from the route even with `map: true`. |
+
+For example, a fee included in the quote but hidden from both the itinerary and map uses `"alternative": false, "invisible": true, "map": false`.
+
 ## Build and calculate a Draft itinerary
 
 1. Read the saved proposal and check that the [lead](lead.md) has the intended travelers. Record the current revision and compare existing dated and global items with the requested plan.

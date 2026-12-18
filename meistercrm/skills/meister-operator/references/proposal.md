@@ -6,6 +6,7 @@
 | `get_proposal` | Read a saved proposal by ID, including its status, dates, revision, travelers, itinerary, totals, settings and CRM editor link. |
 | `get_proposal_creation_context` | Read the workspace defaults and selector values for the create drawer. |
 | `list_proposal_templates` | Find reusable templates and their configuration. Filter by country or duration and match the name in the results. |
+| `list_public_items`, `set_public_item_access` | Use `kind: "template"` to [find, enable or revoke public proposal templates](catalog/master-records.md#public-items-and-templates). Use the returned `id` as `template_id` after enabling access. |
 | `create_proposal` | Create a blank or template-based Draft on a lead. |
 | `set_draft_itinerary` | Populate the timeline of an owned Draft. See [Itinerary](itinerary.md) for selections, pricing and replacement. |
 | `create_proposal_template` | Save a new named reusable itinerary from a saved proposal and its exact revision. |

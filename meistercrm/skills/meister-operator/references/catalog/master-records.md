@@ -24,11 +24,21 @@ Use the owning hotel’s `ai_source.ai_comment` for the specific unanswered cont
 
 ## Descriptions and pictures for new items
 
+Send the original photo at its original resolution. Never resize, recompress or convert it locally to fit a tool call. Never substitute a thumbnail, preview or screenshot. Core handles gallery optimization after upload.
+
+If the original exceeds the limit, the client cannot transfer the complete data URI, or Core rejects the photo, leave it pending. Report the filename, target record and ID, dimensions and byte count when available, and the exact error or request ID. List verified uploads separately. If the file meets the limits but the client cannot send it, suggest uploading the original through the CRM gallery.
+
 1. Write **250–350 characters inclusive** of verified, customer-facing text per item description in every required language. Count spaces and punctuation in the trimmed description with `len(description.strip())`. Count the title, photo credit and internal notes separately. Give the traveler concrete details about the place, experience or stay.
 2. Find an image of the specific item or room type from the operator, supplier or an appropriately licensed source. Retain required attribution. Choose distinct pictures for distinct cards. For example, show an aircraft for the flight, a vehicle for the taxi and a recognizable view for the destination. Repeated days of the same booking can use its existing photo. Label illustrative pictures for unnamed demo services.
-3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. Activity, flight, hotel, room and transfer gallery photos can be up to **10 MiB** before base64 encoding. The backend compresses JPEG and PNG using the catalog drawer’s WebP settings and appends the image, preserving the cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
+3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. Activity, flight, hotel, room and transfer gallery photos can be up to **10 MiB** before base64 encoding. Core converts JPEG and PNG to 800-pixel-wide WebP at quality 75 and keeps existing WebP files unchanged. The gallery keeps its cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
 4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `airline_photo_id`, `hotel_photo_id`, `room_images`, `transfer_photo_id` or the selected destination slot. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
+
+## Public items and templates
+
+Use `list_public_items` with `kind` and optional `query` to find public hotels, activities, flights, transfers, add-ons or proposal templates, including disabled ones. Use `transfer` for both transfer types and `template` for proposal templates. Follow `next_offset` until the exact match is clear.
+
+Check `enabled` first. Use `set_public_item_access` with the same `kind`, the returned `id` and `enabled: true` to opt in. To revoke access for the workspace, follow [Approval gates](../approval-gates.md) and pass `enabled: false` and `confirmed: true`. Verify the resulting state with `list_public_items`. Discovery requires `catalog.view` and changes require `catalog.update`. This preserves the source item and every other workspace's access.
 
 ## Remove an item
 
-Identify workspace, ownership, parent and affected children before applying [Approval Gates](../approval-gates.md). An owned hotel deletion removes rooms and their rates. A room deletion removes its rates. An activity deletion can remove images and contracts. Use CRM sharing controls to remove access to a shared item. For a single rate use [Contracts](contracts.md). After an uncertain deletion, inspect the catalog before another attempt.
+Identify workspace, ownership, parent and affected children before applying [Approval Gates](../approval-gates.md). An owned hotel deletion removes rooms and their rates. A room deletion removes its rates. An activity deletion can remove images and contracts. For public items follow [Public items and templates](#public-items-and-templates). For a single rate use [Contracts](contracts.md). After an uncertain deletion, inspect the catalog before another attempt.
