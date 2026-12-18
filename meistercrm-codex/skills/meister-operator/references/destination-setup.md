@@ -9,6 +9,8 @@ To enable an itinerary country or change workspace branding, use [Workspace and 
 | `get_catalog_item`, `initialize_destination_detail`, `update_catalog_item` | Read, initialize and edit the workspace's country or location detail. |
 | `attach_destination_image`, `attach_catalog_image` | Save an image in a specific country or location slot. Both use the geography media grant and the same slot names and upload limits. |
 
+Follow the [original photo and transfer failure guidance](catalog/master-records.md#descriptions-and-pictures-for-new-items). Country and location photos have a separate limit of 5 MiB decoded and 32 million pixels.
+
 ## Describe each itinerary country
 
 1. Match the destination to an enabled country in `list_countries`. For a missing country, use the country-addition workflow in [Workspace and Settings](workspace-and-settings.md). Country enablement applies to the master-data workspace as well. Catalog copying requires distinct source and target workspaces.
