@@ -1,6 +1,6 @@
 ---
 name: meister-operator
-description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Build a sample itinerary or proposal from a website and verify its services and demo quote.
+description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Create Included & Excluded sets and apply them to Drafts. Build a sample itinerary or proposal from a website and verify its services and demo quote.
 ---
 
 # Meister Operator
@@ -11,7 +11,7 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 
 | Reference | What it covers |
 | --- | --- |
-| [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, profile, members, seats, Brand Kit and external agency contacts and logos in Agency References. |
+| [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, proposal sets, profile, members, seats, Brand Kit and external agency contacts and logos in Agency References. |
 | [Integrations](references/integrations.md) | Connect a client, select MCP permissions and check workspace access. |
 | [Pipeline](references/pipeline.md) | Find leads by stage and move a lead through the pipeline. |
 | [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives, handle shared email domains and build traveler rosters with trip-based birth dates. |
@@ -24,8 +24,8 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 
 | Reference | What it covers |
 | --- | --- |
-| [Proposal menu](references/proposal.md) | Create blank or template-based Drafts with the right branding and price visibility for the lead, find proposals and save templates. |
-| [Themes and presentation](references/themes.md) | Proposal theme, header, detail cards, footer, destination content, inclusions and exclusions. |
+| [Proposal menu](references/proposal.md) | Create blank or template-based Drafts, verify branding, price visibility and included services, and save reusable templates. |
+| [Themes and presentation](references/themes.md) | Create or reuse Included & Excluded sets in Settings, apply them to Drafts, and configure themes, headers, detail cards and footers. |
 | [Itinerary and quotation](references/itinerary.md) | Choose destination cards, group multiday reservations and verify booking IDs, transport routes and totals. Find editor pricing actions. |
 | [Website itinerary and customer onboarding](references/website-itinerary.md) | Build a service-by-service sample from a website or brochure. Use supplied photos and verify destination cards, routes, stays and departure. |
 

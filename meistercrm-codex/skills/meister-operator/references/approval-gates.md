@@ -8,6 +8,7 @@ Identify the workspace, exact target and effect. For these actions, obtain the u
 
 | MCP action | What the user approves |
 | --- | --- |
+| `create_proposal_feature_set` | Connected workspace, unique set name and exact Included and Excluded entries in each supplied language. For multiple sets, confirm the contents of each set. See [Included & Excluded sets](themes.md#included-and-excluded-sets). |
 | `update_my_tenant` | Current and proposed workspace brand fields, first billing address line, country additions or a new Agency Reference. For an agency addition, identify the contact and the phone and logo to save when supplied. Identify a workspace palette or wide-logo replacement explicitly. See [Workspace and Settings](workspace-and-settings.md). |
 | `update_my_profile`, `update_member_role` | Connected workspace, person, current and proposed profile values or member role. Describe the resulting access for a role change. |
 | `invite_workspace_member` | Workspace and exact invitation email. Check seats when available. The CRM may send an invitation. |
