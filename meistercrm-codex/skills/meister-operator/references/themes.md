@@ -3,10 +3,23 @@
 | MCP function | Use |
 | --- | --- |
 | `get_proposal_creation_context` | Read the workspace’s `default_theme` and available `feature_set_names`. |
+| `list_proposal_feature_sets` | List saved names or inspect the localized entries for one exact name. |
+| `create_proposal_feature_set` | Add one approved named set in **Settings → Proposal**. |
+| `set_draft_feature_set` | Switch or hide the set on an owned Draft without changing the itinerary or prices. |
 | `list_proposal_templates` | Inspect an existing template’s theme, sections and visibility. |
 | `list_countries`, `list_locations` | Resolve country or location IDs in the connected workspace. |
 | `create_proposal` | Apply an existing theme, destination content and Included & Excluded set during Draft creation. |
 | `get_proposal` | Verify the saved `config` and obtain the editor link. |
+
+## Included and Excluded sets
+
+The workspace stores the entries. Proposals and templates refer to a set by name. Changing shared text can affect other proposals, including published ones. For a variation, create a new set and select it only on the requested Drafts. These entries describe the offer. Changing them does not add priced services or recalculate the quote.
+
+1. Call `list_proposal_feature_sets` with `{}` for `workspace_id` and `feature_set_names`. This requires `proposals.view` or `workspace.manage_settings`. Pass an exact `set_name` to inspect its `included` and `excluded` entries. The result omits attached documents. Reuse an existing set if its contents match.
+2. To add a set, follow [Approval gates](approval-gates.md). With `workspace.manage_settings`, call `create_proposal_feature_set` with the approved `workspace_id`, `confirmed: true`, a unique `set_name` up to 60 characters, and both ordered arrays. Names that differ only by case or surrounding spaces conflict. Supply up to 100 items per side. One side may be `[]`. Each entry has localized `name` and `description` maps. For example, an included transfer could be `{"name":{"en":"Airport transfer","es":"Traslado al aeropuerto"},"description":{"en":"On arrival","es":"A la llegada"}}`.
+3. Read the set back by name and compare both lists. After a conflict or timeout, look up the saved name before another attempt. If the contents differ, leave the shared set intact and resolve the new name with the user.
+4. For a new Draft, pass the saved name and visibility in `create_proposal` under `config.features`. For an existing Draft, use `get_proposal` to check the target, status, current selection and `revision`. With `proposals.view` and `proposals.edit_draft`, call `set_draft_feature_set` with `proposal_id`, the exact `expected_revision` and `set_name`. The selection is visible by default. Pass `hide: true` to hide it.
+5. Verify `config.features.set_name`, `config.features.hide` and the saved revision with `get_proposal`. Check each requested Draft independently. After a conflict or uncertain result, read again and reconcile any intervening changes before retrying. If a set was created but assignment failed, report the saved set and the pending Draft separately.
 
 ## Configure a new proposal
 
@@ -17,4 +30,4 @@
 
 ## Theme creation and later changes in the CRM
 
-The MCP functions above apply existing settings when creating a Draft. To create a visual theme, use **Proposal menu → Make Theme** on a generated proposal. To change one saved proposal, open its editor and select **Timeline actions → Edit → Theme Configurations**. To maintain the workspace’s default theme or the content of Included & Excluded sets, open **Settings → Proposal**. For Brand Kit, see [Workspace and settings](workspace-and-settings.md).
+To create a visual theme, use **Proposal menu → Make Theme** on a generated proposal. For other visual changes to a saved proposal, use **Timeline actions → Edit → Theme Configurations**. To maintain the workspace’s default theme, open **Settings → Proposal**. For Brand Kit, see [Workspace and settings](workspace-and-settings.md).

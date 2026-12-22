@@ -8,6 +8,7 @@
 | `list_proposal_templates` | Find reusable templates and their configuration. Filter by country or duration and match the name in the results. |
 | `list_public_items`, `set_public_item_access` | Use `kind: "template"` to [find, enable or revoke public proposal templates](catalog/master-records.md#public-items-and-templates). Use the returned `id` as `template_id` after enabling access. |
 | `create_proposal` | Create a blank or template-based Draft on a lead. |
+| `set_draft_feature_set` | Apply an [Included & Excluded set](themes.md#included-and-excluded-sets) to an existing owned Draft. |
 | `set_draft_itinerary` | Populate the timeline of an owned Draft. See [Itinerary](itinerary.md) for selections, pricing and replacement. |
 | `create_proposal_template` | Save a new named reusable itinerary from a saved proposal and its exact revision. |
 
@@ -28,5 +29,6 @@
 ## Edit, verify or reuse a saved proposal
 
 - For saved presentation and payment values, inspect `config` and `payment_config` returned by `get_proposal`. Report fields absent from that response as unverified. In the editor, **Timeline actions → Edit → Theme Configurations** or **Payment** shows the available controls. The payment account ID, payment URL, payment schedule and invoice visibility have no visible control in that drawer.
-- To make a reusable template, read the saved `revision`, call `create_proposal_template` with `proposal_id`, `expected_revision` and the new `template_name`, then verify its name, country and day count with `list_proposal_templates`. After an uncertain write, check the list before retrying.
-- Use the returned editor link for other menu actions, including editing an existing proposal’s settings, duplicating, confirming or unconfirming, publishing, viewing version history, vouchers or costs, and deleting. Availability depends on proposal status and access. Read the [itinerary guide](itinerary.md) for recalculation, reallocation and Paximize, and [themes](themes.md) for **Make Theme**.
+- To change inclusions or exclusions, [select or create a set and apply it to the Draft](themes.md#included-and-excluded-sets). Leave the itinerary intact. If the user also wants a template, verify the saved selection first.
+- To make a reusable template, read the latest saved `revision`, call `create_proposal_template` with `proposal_id`, `expected_revision` and the new `template_name`, then verify its name, country, day count and `config.features` with `list_proposal_templates`. After an uncertain write, check the list before retrying.
+- Use the returned editor link for other menu actions, including duplicating, confirming or unconfirming, publishing, viewing version history, vouchers or costs, and deleting. Availability depends on proposal status and access. Read the [itinerary guide](itinerary.md) for recalculation, reallocation and Paximize, and [themes](themes.md) for **Make Theme**.
