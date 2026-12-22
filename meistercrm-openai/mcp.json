@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://oauth-dev.meistercrm.com/auth",
+            "tokenUrl": "https://oauth-dev.meistercrm.com/token",
             "client": {
               "mode": "provided",
               "clientId": "meistercrm-chatgpt",
