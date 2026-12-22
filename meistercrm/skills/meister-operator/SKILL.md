@@ -35,7 +35,7 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 | --- | --- |
 | [Destination setup](references/destination-setup.md) | Resolve geographic stops and transit endpoints, initialize destination details and verify text and photos. |
 | [Catalog item types](references/catalog/item-types.md) | Identify the catalog type, parent and writable fields for each service. |
-| [Catalog records](references/catalog/master-records.md) | Measure localized descriptions, choose distinct service and destination pictures and verify saved galleries. |
+| [Catalog records](references/catalog/master-records.md) | Measure descriptions, choose pictures, verify galleries and remove or replace individual photo or video slides. |
 | [Catalog contracts](references/catalog/contracts.md) | Inspect and maintain individual supplier rates and their coverage. |
 | [Catalog imports and exports](references/catalog/import-export.md) | Stage and validate a workbook, import reviewed rates, attach a contract PDF or export catalog data. |
 | [Demo itinerary items](references/catalog/demo-itinerary-items.md) | Prepare demo destinations and transport, verify lodging galleries, set illustrative room rates and record missing supplier terms. |

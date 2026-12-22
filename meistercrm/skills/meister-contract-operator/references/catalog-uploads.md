@@ -8,6 +8,14 @@ Send the original photo at its original resolution. Never resize, recompress or 
 
 If a photo exceeds the stated limits, the client cannot send the complete data URI, or Core rejects the image, leave that photo pending. Report the filename, target record and ID, source dimensions and byte count when available, and the exact error or request ID. Distinguish verified uploads from pending photos. Never infer a pixel limit from a failed transfer.
 
+## Remove or replace a gallery slide
+
+Use `get_catalog_gallery` on the saved activity, flight (airline master), hotel, room or transfer. Match the slide by one-based position and file details. Follow [Approval gates](approval-gates.md) for the exact changes, including any cover change. A missing file ID alone does not prove a slide is broken.
+
+With `catalog.view` and `catalog.update`, call `edit_catalog_gallery` for one approved position. Pass the same `kind` and `id`, the latest `gallery_version`, `position`, `confirmed: true` and `contract_workflow: true` for contract work. Use `action: "remove"` without image data or `action: "replace"` with one original photo under the gallery limits below. Either can target a video. A replacement keeps its position.
+
+Check the result and use the returned version for the next edit, working from the highest position down. Re-read after a timeout or stale version and confirm any changed targets. Leave uncertain matches pending. Never delete the master or overwrite its full gallery to remove a slide.
+
 ## Send the bytes
 
 | Asset | MCP call and input | Limits and checks |
