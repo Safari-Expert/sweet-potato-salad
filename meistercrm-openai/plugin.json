@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meistercrm",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "description": "Operate MeisterCRM and prepare supplier contracts for your travel catalog.",
   "author": {
     "name": "MeisterCRM"
@@ -13,7 +13,7 @@
         "displayName": "MeisterCRM",
         "developerName": "MeisterCRM",
         "category": "Productivity",
-        "shortDescription": "Manage travel leads and prepare supplier rates.",
+        "shortDescription": "Manage travel leads and rates",
         "longDescription": "Work in your connected MeisterCRM account. Find leads and proposals, manage tasks and catalog records, and prepare supplier contracts for review and import. Available actions depend on your workspace access.",
         "websiteURL": "https://www.meistercrm.com/en",
         "supportURL": "https://www.meistercrm.com/en/contact",
