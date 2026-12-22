@@ -33,6 +33,15 @@ If the original exceeds the limit, the client cannot transfer the complete data 
 3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. Activity, flight, hotel, room and transfer gallery photos can be up to **10 MiB** before base64 encoding. Core converts JPEG and PNG to 800-pixel-wide WebP at quality 75 and keeps existing WebP files unchanged. The gallery keeps its cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
 4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `airline_photo_id`, `hotel_photo_id`, `room_images`, `transfer_photo_id` or the selected destination slot. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
 
+## Remove or replace a gallery slide
+
+1. Use `get_catalog_gallery` for the exact `kind` and `id` of an activity, flight (airline master), hotel, room or transfer. Match the slide to the user's selection using its one-based position and file details. Check the same master with `get_catalog_item` if you need to inspect media. A missing file ID alone does not establish that a slide is broken.
+2. Follow [Approval gates](../approval-gates.md). Identify the exact slides, actions, replacement photos and any change to the cover or removal of the final slide. Get approval for those changes. Stop on ambiguous matches or missing permissions. The edit needs both `catalog.view` and `catalog.update`.
+3. Call `edit_catalog_gallery` once per approved slide with the same `kind` and `id`, the current `gallery_version`, `position` and `confirmed: true`. For `action: "remove"`, omit `image_data`. For `action: "replace"`, send one original photo in `image_data` under the catalog limits above. This replaces a photo or video in place. It cannot upload a video.
+4. Verify the returned slides and order. Within a master, work from the highest position down and use the latest returned version for each edit. After a conflict or timeout, read again, reconcile any completed edits and confirm any changed targets before proceeding. Report unresolved slides separately.
+
+Never use `delete_catalog_item` for a slide. It acts on the whole master. Gallery edits leave stored files intact. Country and location pictures use [destination slots](../destination-setup.md).
+
 ## Public items and templates
 
 Use `list_public_items` with `kind` and optional `query` to find public hotels, activities, flights, transfers, add-ons or proposal templates, including disabled ones. Use `transfer` for both transfer types and `template` for proposal templates. Follow `next_offset` until the exact match is clear.
