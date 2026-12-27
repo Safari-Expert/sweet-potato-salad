@@ -14,7 +14,7 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 | [Workspace and settings](references/workspace-and-settings.md) | Workspace defaults, proposal sets, profile, members, seats, Brand Kit and external agency contacts and logos in Agency References. |
 | [Integrations](references/integrations.md) | Connect a client, select MCP permissions and check workspace access. |
 | [Pipeline](references/pipeline.md) | Find leads by stage and move a lead through the pipeline. |
-| [Leads](references/lead.md) | Find, create, update, assign and delete leads. Match agency representatives, handle shared email domains and build traveler rosters with trip-based birth dates. |
+| [Leads](references/lead.md) | Find, create, update, tag, assign and delete leads. Match agency representatives, handle shared email domains and build traveler rosters with trip-based birth dates. |
 | [Tasks](references/tasks.md) | Find, create, assign, edit, resolve and reopen lead tasks. |
 | [Email](references/email.md) | Select a mailbox, read a thread, reply or send an email. |
 | [Chat and WhatsApp](references/whatsapp.md) | Find a chat, read messages, reply or send to a number. |
@@ -55,6 +55,6 @@ These empty references reserve a home for future tools. Use the corresponding CR
 | [Custom proposal domains](references/custom-domains.md) | Configuring and verifying a workspace's proposal domain. |
 | [Payments](references/payments.md) | Managing workspace payment accounts and payment integrations. |
 | [Permissions](references/permissions.md) | Defining role permissions. Member role assignments are covered in Workspace and settings. |
-| [General settings](references/general-settings.md) | Managing tags, onboarding status, and age and rating thresholds. |
+| [General settings](references/general-settings.md) | Onboarding status and age and rating thresholds. |
 
 **Maintaining this index.** Link every file under `references/` here with a one-line description of its responsibility, including empty placeholders. Update the entry whenever you add, rename, move or change a reference. Keep tool lists and procedures in the owning reference.
