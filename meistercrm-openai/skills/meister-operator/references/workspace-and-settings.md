@@ -6,7 +6,7 @@ Use the connected workspace ID and identify the person or setting before making 
 | --- | --- | --- |
 | Account | `get_workspace_settings`, `update_my_profile` | Read the signed-in profile. Send the approved changes to `first_name`, `last_name`, `phone`, `language` or `timezone_utc`. Use the CRM time-zone value. Read back the changed fields. |
 | Brand Kit and workspace name | `get_my_tenant`, `preview_website_brand`, `update_my_tenant` | Read the current branding and use the website preview for a brand import. Apply the approved fields below. |
-| Brand Kit → Agency References | `get_my_tenant`, `update_my_tenant` | Find a saved agency contact by email or add an external agent with its own logo. |
+| Brand Kit → Agency References | `get_my_tenant`, `update_my_tenant`, `prepare_file_upload` | Find a saved agency contact by email or add an external agent with its own logo. |
 | Enabled countries | `list_countries`, `search_global_countries`, `update_my_tenant` | Find each missing country by name or ISO code. Pass its ID in `add_country_ids` and verify the additions with `list_countries`. Existing countries are retained. Continue with the [destination guide](destination-setup.md) for places, descriptions and pictures. |
 | Proposal defaults | `get_workspace_settings`, `get_proposal_creation_context` | The first reads base currency, quote currency and proposal margin. The second reads the defaults and options used to create a Draft. To change workspace defaults, open **Settings → Proposal**. For a single Draft see [Proposal](proposal.md) and [Themes](themes.md). |
 | Proposal → Included & Excluded | `list_proposal_feature_sets`, `create_proposal_feature_set` | Inspect saved entries or create an approved named set. Follow [Included & Excluded sets](themes.md#included-and-excluded-sets) to select it on a new or existing Draft. |
@@ -35,11 +35,12 @@ Use Brand Kit for workspace short-logo and avatar uploads.
 
 For **Settings → Brand Kit → Agency References → Add agent**, read `agency_ref` from `get_my_tenant` when available. Match the complete email address, ignoring case and surrounding whitespace. Two contacts can share the same domain.
 
-Call `update_my_tenant` with the approved `workspace_id`, `confirmed: true` and an `add_agency_reference` object. Include `agent_name` and `agent_email`. For a published business contact, use its listed phone number in the optional `agent_phone`.
+Prepare an `add_agency_reference` object with `agent_name`, `agent_email` and optional `agent_phone`. For a published business contact use its listed phone number. Confirm the workspace, exact contact and any logo before choosing one action.
 
-To include the agency's logo, obtain its PNG or SVG file and send a base64 data URI in `add_agency_reference.agent_logo.file_data`. Use `data:image/png;base64,` or `data:image/svg+xml;base64,` followed by the encoded file. The limit is 1 MiB before encoding. The tenant stores the uploaded logo with the agency contact.
+- For a contact without a logo, call `update_my_tenant` with `workspace_id`, `confirmed: true` and `add_agency_reference`.
+- To include a logo, use [one file transfer](catalog/file-uploads.md) with `purpose: "agency_logo"`, `workspace_id`, `confirmed: true` and `add_agency_reference`. Send the original PNG or SVG up to 1 MiB. The PUT creates the contact and its logo together. Skip the separate tenant update.
 
-Verify the saved name, email, phone and uploaded logo's `file_id` in the returned `agency_ref`. After an uncertain response, look up the complete email before retrying. If the email already belongs to an entry with different details, review that entry in **Brand Kit → Agency References**.
+Verify the saved name, email, phone and uploaded logo's `file_id` by reading `agency_ref` again with `get_my_tenant`. After an uncertain response, look up the complete email before retrying. If the email already belongs to an entry with different details, review that entry in **Brand Kit → Agency References**.
 
 ## Subscription and members
 

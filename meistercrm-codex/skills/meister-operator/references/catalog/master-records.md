@@ -5,7 +5,7 @@
 | `describe_catalog_type` | Choose the [record kind](item-types.md) and look up its current writable fields. |
 | `list_catalog_items`, `get_catalog_item` | Search by kind, optional `query` and `offset` and include the hotel’s `parent_id` for room lists. Read the matched ID and establish whether the workspace owns the item. |
 | `create_catalog_item`, `update_catalog_item` | Send the intended `fields`. Supply the hotel’s `parent_id` for a new room or the item’s `id` for an update. Read back the saved fields. |
-| `attach_catalog_image` | Append a picture to an activity, flight, hotel, room or transfer gallery. For a country or location choose a destination slot. Verify the returned file ID. |
+| `prepare_file_upload` | Append a picture to an activity, flight, hotel, room or transfer gallery. For a country or location choose a destination slot. Verify the returned file ID. |
 | `delete_catalog_item` | Apply the [deletion gate](../approval-gates.md) for the item and affected children, then verify the removal. |
 
 ## Find, create or edit
@@ -26,19 +26,19 @@ Use the owning hotel’s `ai_source.ai_comment` for the specific unanswered cont
 
 Send the original photo at its original resolution. Never resize, recompress or convert it locally to fit a tool call. Never substitute a thumbnail, preview or screenshot. Core handles gallery optimization after upload.
 
-If the original exceeds the limit, the client cannot transfer the complete data URI, or Core rejects the photo, leave it pending. Report the filename, target record and ID, dimensions and byte count when available, and the exact error or request ID. List verified uploads separately. If the file meets the limits but the client cannot send it, suggest uploading the original through the CRM gallery.
+Follow [File uploads](file-uploads.md). If the original exceeds the limit, the client cannot transfer the file or Core rejects the photo, leave it pending. Report the filename, target record and ID, dimensions and byte count when available, and the safe error or request ID. List verified uploads separately.
 
 1. Write **250–350 characters inclusive** of verified, customer-facing text per item description in every required language. Count spaces and punctuation in the trimmed description with `len(description.strip())`. Count the title, photo credit and internal notes separately. Give the traveler concrete details about the place, experience or stay.
 2. Find an image of the specific item or room type from the operator, supplier or an appropriately licensed source. Retain required attribution. Choose distinct pictures for distinct cards. For example, show an aircraft for the flight, a vehicle for the taxi and a recognizable view for the destination. Repeated days of the same booking can use its existing photo. Label illustrative pictures for unnamed demo services.
-3. Save the item, then call `attach_catalog_image` with `kind`, the item’s own `id` and `image_data` as a JPEG, PNG or WebP data URI. Activity, flight, hotel, room and transfer gallery photos can be up to **10 MiB** before base64 encoding. Core converts JPEG and PNG to 800-pixel-wide WebP at quality 75 and keeps existing WebP files unchanged. The gallery keeps its cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
+3. Save the item, then use `prepare_file_upload` with `purpose: "gallery"` and send the original by PUT. Use the saved `kind` and `id` for one JPEG, PNG or WebP up to **10 MiB**. Core converts JPEG and PNG to 800-pixel-wide WebP at quality 75 and keeps existing WebP files unchanged. The gallery keeps its cover. Use the room ID for a room and the airline master ID for a flight photo. For country and location pictures, use `purpose: "destination"`, supply the [destination slot](../destination-setup.md) and follow its 5 MiB limit. Add-on icons are a separate field.
 4. With `get_catalog_item`, match the returned `file_id` in `activity_photo_id`, `airline_photo_id`, `hotel_photo_id`, `room_images`, `transfer_photo_id` or the selected destination slot. Recheck the saved descriptions. Inspect the gallery after an uncertain upload. Repeating the same image bytes preserves a single entry.
 
 ## Remove or replace a gallery slide
 
 1. Use `get_catalog_gallery` for the exact `kind` and `id` of an activity, flight (airline master), hotel, room or transfer. Match the slide to the user's selection using its one-based position and file details. Check the same master with `get_catalog_item` if you need to inspect media. A missing file ID alone does not establish that a slide is broken.
 2. Follow [Approval gates](../approval-gates.md). Identify the exact slides, actions, replacement photos and any change to the cover or removal of the final slide. Get approval for those changes. Stop on ambiguous matches or missing permissions. The edit needs both `catalog.view` and `catalog.update`.
-3. Call `edit_catalog_gallery` once per approved slide with the same `kind` and `id`, the current `gallery_version`, `position` and `confirmed: true`. For `action: "remove"`, omit `image_data`. For `action: "replace"`, send one original photo in `image_data` under the catalog limits above. This replaces a photo or video in place. It cannot upload a video.
-4. Verify the returned slides and order. Within a master, work from the highest position down and use the latest returned version for each edit. After a conflict or timeout, read again, reconcile any completed edits and confirm any changed targets before proceeding. Report unresolved slides separately.
+3. For each approved slide, pass the same `kind` and `id`, the current `gallery_version`, `position` and `confirmed: true`. To replace a photo or video in place, use [one file transfer](file-uploads.md) with `purpose: "replace"` and the original photo. To remove a slide call `edit_catalog_gallery` with `action: "remove"`.
+4. Verify the saved slides and order with `get_catalog_gallery`. Within a master, work from the highest position down and use the latest returned version for each edit. After a conflict or timeout, read again, reconcile any completed edits and confirm any changed targets before proceeding. Report unresolved slides separately.
 
 Never use `delete_catalog_item` for a slide. It acts on the whole master. Gallery edits leave stored files intact. Country and location pictures use [destination slots](../destination-setup.md).
 
