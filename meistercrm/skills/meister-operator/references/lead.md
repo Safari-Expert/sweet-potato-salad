@@ -6,11 +6,25 @@
 | --- | --- |
 | `get_context`, `list_countries`, `list_locations` | Resolve this workspace’s stages and the trip’s country and location IDs. |
 | `list_leads` | Search by contact name or email with `query` and narrow by `destination_country_id`. Defaults to the connected agent and active stages. Use `agent_id` and `stage_ids` to change those filters. Follow `next_offset` as `offset` when needed. |
-| `get_lead` | Select only the needed `sections` for one `lead_id`. Use `["trip"]` for dates and ownership, `["party"]` for counts at arrival, `["roster"]` for names or `["email"]` or `["phone"]` for a single contact method. Reserve `contact` for broader contact work. |
-| `create_lead` | Match the inquiry to a direct customer or a saved agency representative. Send `fields` with one `contact`, trip details and a traveler roster containing at least one adult. The connected user becomes the initial assignee. |
+| `get_lead` | Send `lead_id` for a compact trip summary. Tags and contact details are excluded by default. Request only the `sections` needed below. |
+| `create_lead` | Match the inquiry to a direct customer or a saved agency representative. Send `fields` with one `contact`, trip details and either party counts or a traveler roster. Include at least one adult. The connected user becomes the initial assignee. |
 | `update_lead` | Send `lead_id` and only the requested `changes`. Read the current record first. Nested contact edits merge with existing details. |
 | `list_assignable_agents`, `assign_lead_agents` | Resolve active teammates, then submit the main agent and complete intended assignee roster. |
 | `delete_lead` | After the [deletion approval](approval-gates.md), send the exact `lead_id` and `confirmed: true`. Verify the returned deletion result. |
+
+| Section | Use it for |
+| --- | --- |
+| `trip` | Trip dates, destination, stage and ownership |
+| `details` | Budget, announcement and representation status |
+| `agency` | Representative name and email |
+| `tags` | Shared lead labels |
+| `email`, `phone` | A single contact method. Reserve `contact` for broader contact work. |
+| `party` | Counts by age group at arrival |
+| `roster` | Traveler names and IDs |
+| `ages` | Traveler IDs and `age_at_arrival` |
+| `roster_edit` | Names, IDs and `age_at_arrival` for roster edits |
+
+Treat a missing age as unknown. Ages for placeholders created from party counts are estimates for pricing. Never present those estimates as verified ages. The traveler sections omit birth dates.
 
 For totals, set `count_only: true` and use `total` and `counts_by_stage` with the workspace stage names. For arrivals use `date_field: "arrival"`. For new inquiries use `"created"`. Specify `from` (inclusive) and `before` (exclusive) as RFC 3339 timestamps using the user's timezone. State the range and agent. Match duplicate names by destination and travel dates before opening a record.
 
@@ -26,16 +40,16 @@ For every create request, compare the supplied email and full name with the conn
 | Email domain only, conflicting name and email, or multiple plausible representatives | Ask once. For example, if the only link between an inquiry from `desk@marula.example` and Nora’s saved address `nora@marula.example` is the domain, ask “Is Nora representing the traveler on this trip?” If several entries fit, identify the intended one. A yes uses the selected entry. A no creates a direct lead. |
 | No match and no other indication of an agency | Create a direct lead without asking about representation. Omit `represented` and `metadata.agent_ref`. |
 
-For a represented lead, set `fields.represented` to the JSON boolean `true` and copy the **entire selected workspace entry** into `fields.metadata.agent_ref`, including `agent_name`, `agent_email`, `agent_phone` and the complete saved `agent_logo` and `agent_avatar` objects when present. Keep the inquiry’s contact details in `fields.contact`. Verify the saved lead’s representation and representative after creation.
+For a represented lead, set `fields.represented` to the JSON boolean `true` and copy the **entire selected workspace entry** into `fields.metadata.agent_ref`, including `agent_name`, `agent_email`, `agent_phone` and the complete saved `agent_logo` and `agent_avatar` objects when present. Keep the inquiry’s contact details in `fields.contact`. Verify the saved lead’s representation and representative after creation with `get_lead` and `sections: ["details", "agency"]`.
 
 Use `get_my_tenant` to look up contacts in `agency_ref` when the connection can read them. It returns contact details and the saved IDs and URLs for logos and avatars. If representation is requested or suspected and you need the full saved entry, obtain it from the same workspace or select it in the CRM Lead drawer before creating the lead. For an ordinary inquiry with no agency signal, proceed directly. Treat an unavailable list as an incomplete lookup.
 
 ## Build the traveler roster before creating a lead
 
-1. Include at least one adult. For an unspecified party, create one placeholder named `Adult 1` with an empty surname. Honor supplied traveler names, dates of birth and party counts. If the user explicitly describes a minors-only party, clarify the accompanying adult before saving.
-2. Read the workspace age bands from `tenant.settings.age_settings` when available. With `{"child":2,"adult":12}`, ages below 2 are infants, ages 2 through 12 inclusive are children, and ages above 12 are adults. Current MCP workspace reads omit these thresholds. For a child or infant placeholder, use the workspace’s confirmed thresholds from Settings or the user.
-3. Keep a supplied birth date. For a placeholder, calculate the reference date as the estimated arrival date plus the trip duration in calendar days **plus one day**. Use zero days in this calculation if duration is unspecified. From that date subtract **23 calendar years for an adult**, the workspace’s `adult` threshold in years for a child, or its `child` threshold in years for an infant. Check the intended age band throughout the trip, including leap-day cases. Number placeholders within each group (`Adult 1`, `Child 1`, `Infant 1`). These are estimated birth dates for pricing.
-4. For a new traveler, send only `traveler_first_name`, `traveler_last_name` and `traveler_dob`. Send the birth date as a valid RFC 3339 timestamp at midnight UTC. Never send a missing or year-one date.
+Include at least one adult and at most 100 travelers. For a minors-only inquiry, clarify the accompanying adult before saving. Choose one input for the new lead.
+
+- For counts alone, send `fields.traveler_counts` with whole numbers for `adults`, `children` and `infants`. If the party is unspecified, use one adult. The CRM creates placeholders and estimates dates for pricing.
+- For individual travelers, send `fields.travelers`. Include `traveler_first_name`, `traveler_last_name` and `age` in whole years at arrival, for example `{"traveler_first_name":"Casey","traveler_last_name":"Example","age":32}`. If age is missing, ask for age at arrival or party counts. Never request or invent a birth date. Only when the user explicitly supplies a birth date for a new traveler may you send `traveler_dob` at midnight UTC in RFC 3339 format instead of `age`.
 
 ## Shared lead tags
 
@@ -45,7 +59,7 @@ Use `fields.metadata.tags` when creating a lead. Leave this field out of unrelat
 
 ## Create or edit an inquiry
 
-Use the contact’s name, email or mobile, destination country and estimated arrival. Default the contact language to `EN` when unknown. Include the requested trip length and per-person budget when supplied. In this direct-lead example, arrival on June 12, 2028 plus five days plus one gives June 18, 2028. The default adult turns 23 on that date.
+Use the contact’s name, email or mobile, destination country and estimated arrival. Default the contact language to `EN` when unknown. Include the requested trip length and per-person budget when supplied.
 
 ```json
 {
@@ -55,21 +69,19 @@ Use the contact’s name, email or mobile, destination country and estimated arr
     "estimated_arrival_dt": "2028-06-12T00:00:00Z",
     "duration_trip_days": 5,
     "budget_per_person": 2400,
-    "travelers": [{
-      "traveler_first_name": "Adult 1",
-      "traveler_last_name": "",
-      "traveler_dob": "2005-06-18T00:00:00Z"
-    }]
+    "traveler_counts": {"adults": 1, "children": 0, "infants": 0}
   }
 }
 ```
 
-Resolve the destination ID in the connected workspace. An existing contact may be reused across leads. Check its identity before changing its details. Use the CRM for document uploads. After an uncertain create or update, search and read the record before retrying.
+Resolve the destination ID in the connected workspace. An existing contact may be reused across leads. Check its identity before changing its details. Use the CRM for document uploads. A successful create or update returns a receipt with `lead_id`, `stage_id`, `updated_at` and `traveler_total`. Read just the relevant sections to verify other changes. After an uncertain create or update, search and read the record before retrying.
 
 For a stage move, use the workspace stage ID in `changes.stage_id`. Moving backward across confirmation can return linked non-confirmed proposals to Draft. Explain that effect before moving the lead, then verify the stage. For assignee changes send `lead_id`, `main_agent_id` and all intended `assigned_agent` IDs including the main agent. A reassignment may notify members.
 
 ## Change the traveler roster
 
-Read the latest `get_lead` with `sections: ["roster_edit"]` for birth dates and retained IDs. An explicit `travelers: []` is empty. If the roster is missing or incomplete, retrieve it before editing. Keep each saved traveler’s `traveler_id`, names and birth date. For additions, use the same fields as on create and omit the new traveler’s ID. Send the full resulting array in `changes.travelers` with at least one adult. Omitted saved IDs are removed, so apply the [removal gate](approval-gates.md) before omitting anyone. Use the CRM for rosters exceeding 100. Verify retained and changed travelers after saving. Roster changes can affect linked proposals.
+1. Read the latest `get_lead` with `sections: ["roster_edit"]`. An explicit `travelers: []` is empty. If the roster is missing or incomplete, retrieve it before editing.
+2. Send the complete resulting array in `changes.travelers`. Include every retained `traveler_id` and only the fields being changed. For an unchanged person send just `{"traveler_id":42}`. The CRM preserves saved birth dates. Never copy back `age_at_arrival`, `age` or a birth date. Add new people using the individual traveler fields above and omit their IDs.
+3. Omitted saved IDs are removed. Apply the [removal gate](approval-gates.md) before omitting anyone. Keep at least one adult and use the CRM for rosters exceeding 100. Roster changes can affect linked proposals. Verify retained and changed travelers after saving.
 
 Use the connected CRM’s `/lead?lead_id={lead_id}` link for handoff. For correspondence, match the lead ID on the message or chat before using the channel. [Email](email.md) · [WhatsApp](whatsapp.md) · [Proposals](proposal.md)

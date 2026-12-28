@@ -6,6 +6,8 @@ Use `prepare_file_upload` for one approved file. The client must be able to read
 
 Check the workspace, user-selected file and exact target. Use [Approval gates](../approval-gates.md) before preparing a replacement, PDF attachment or agency addition. Inspect the original, confirm its format and get its byte count locally. Save a new catalog item first to obtain its ID.
 
+Check the name and contents first. If either includes identity documents, restricted identifiers, payment details, credentials or unrelated customer data, stop and request a clean original. Never repeat a sensitive filename in a report.
+
 Call `prepare_file_upload` with `purpose`, `filename` (basename only), `mime_type`, `size` (bytes) and the fields for one row below. Send no file contents or local path.
 
 | Purpose | Additional arguments | Original file |

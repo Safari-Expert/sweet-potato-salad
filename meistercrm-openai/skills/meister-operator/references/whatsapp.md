@@ -9,7 +9,7 @@
 
 For a particular trip, match the [lead](lead.md) against the chat’s `leads[].lead_id`. A chat can have several linked leads or none. Use the lead’s verified mobile or a supplied standalone number for a new conversation. Resolve an ambiguous country calling code first.
 
-For a personalized message, [render the chat template](communications/templates.md) and fill missing values. A summary or draft stays in the conversation with the user. For a send, follow the [outbound policy](approval-gates.md), issue one call and check the same chat if its outcome is uncertain. Report delivery or a read receipt only when the channel shows it.
+For a personalized message, [render the chat template](communications/templates.md) and fill missing values. A summary or draft stays in the conversation with the user. Verify the connected account, exact number or chat, whether it is a group and the final text under the [outbound policy](approval-gates.md). If the selected chat or account changes, stop and confirm again. Issue one call and check the same chat if its outcome is uncertain. Report delivery or a read receipt only when the channel shows it.
 
 For a confirmation, match dates and destination before attributing a message to a trip. Report channel, time and a short excerpt. Explain missing access, incomplete pages or rate limits. A failed read cannot establish that nobody replied. Ask if a group sender or trip is ambiguous.
 
