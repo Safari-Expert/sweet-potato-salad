@@ -37,6 +37,12 @@ Use `get_my_tenant` to look up contacts in `agency_ref` when the connection can 
 3. Keep a supplied birth date. For a placeholder, calculate the reference date as the estimated arrival date plus the trip duration in calendar days **plus one day**. Use zero days in this calculation if duration is unspecified. From that date subtract **23 calendar years for an adult**, the workspace’s `adult` threshold in years for a child, or its `child` threshold in years for an infant. Check the intended age band throughout the trip, including leap-day cases. Number placeholders within each group (`Adult 1`, `Child 1`, `Infant 1`). These are estimated birth dates for pricing.
 4. For a new traveler, send only `traveler_first_name`, `traveler_last_name` and `traveler_dob`. Send the birth date as a valid RFC 3339 timestamp at midnight UTC. Never send a missing or year-one date.
 
+## Shared lead tags
+
+Read `get_lead` with `sections: ["tags"]`. Everyone who can access that lead sees its labels. To add or remove a name, send the complete desired list in `update_lead`, for example `{"lead_id":41,"changes":{"metadata":{"tags":["VIP","Family trip"]}}}`. Keep other labels unless the user asks to remove them. Use `[]` to clear the list. Reuse an existing spelling when available. Tag names are case-insensitive.
+
+Use `fields.metadata.tags` when creating a lead. Leave this field out of unrelated changes.
+
 ## Create or edit an inquiry
 
 Use the contact’s name, email or mobile, destination country and estimated arrival. Default the contact language to `EN` when unknown. Include the requested trip length and per-person budget when supplied. In this direct-lead example, arrival on June 12, 2028 plus five days plus one gives June 18, 2028. The default adult turns 23 on that date.
