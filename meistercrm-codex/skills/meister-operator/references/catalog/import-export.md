@@ -11,6 +11,8 @@ For a supplier onboarding or contract review, use **Meister PDF to Contract** to
 | `commit_catalog_contract_import` | Review the ready preview with the user under [Approval Gates](../approval-gates.md). Send the approved `validation_id` and `confirmed: true`. Reusing that ID retrieves the receipt. |
 | `attach_catalog_contract_pdf` | Check the current attachments. After [approval](../approval-gates.md), pass the original staged PDF’s `file_id`, owner `kind`, master `id` and `confirmed: true`. Verify the attachment on the identified master. |
 
+Stage only the approved supplier workbook or rate sheet. Check the filename and contents for identity documents, card details, credentials and unrelated customer records before upload. A successful upload does not certify that the document is safe. If in doubt, ask for a clean supplier file. Preserve the approved original bytes when attaching a PDF.
+
 ## Check the rates
 
 | Master kind | Check the file against the master |

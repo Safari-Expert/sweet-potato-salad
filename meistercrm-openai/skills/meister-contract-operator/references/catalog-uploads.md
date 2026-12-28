@@ -6,9 +6,11 @@ Start with the exact catalog master and the source file. For a licensed website 
 
 Send the original photo at its original resolution. Never resize, recompress or convert it locally to fit a tool call. Never upload a thumbnail, preview or screenshot as a replacement. Core handles gallery optimization after upload.
 
-If a photo exceeds the stated limits, the client cannot transfer the original, or Core rejects the image, leave that photo pending. Report the filename, target record and ID, source dimensions and byte count when available, and the safe error or request ID. Distinguish verified uploads from pending photos. Never infer a pixel limit from a failed transfer.
+If a photo exceeds the stated limits, the client cannot transfer the original, or Core rejects the image, leave that photo pending. Report the target record and ID, source dimensions and byte count when available, and the safe error or request ID. Distinguish verified uploads from pending photos. Never infer a pixel limit from a failed transfer.
 
 ## Send a local file
+
+Check the name and contents first. If either includes identity documents, restricted identifiers, payment details, credentials or unrelated customer data, stop and request a clean original. Never repeat a sensitive filename in a report.
 
 Call `prepare_file_upload` with `purpose`, `filename` (basename), `mime_type` and `size` in bytes. Follow [Approval gates](approval-gates.md) before preparing a replacement or PDF attachment.
 
@@ -36,4 +38,4 @@ Check the saved slides and use the latest version for the next edit, working fro
 
 - **Photo.** Read the same master and verify the returned file ID in the intended gallery or destination slot. Catalog JPEGs and PNGs are saved as WebP, so their stored bytes can differ from the source. For a format error, verify the photo opens and the ticket declares its actual MIME type.
 - **Staged document.** Compare the staging receipt's `size` and `sha256` with the original bytes. Reuse its temporary `file_id` on the same connection during the returned lifetime (currently 30 minutes). For a staged PDF, obtain approval for the exact document and target, attach it with `attach_catalog_contract_pdf`, and verify the **attachment** file ID on that master. For XLSX, validate, review the result with the user, and commit the approved validation. See [catalog import and attachment](catalog-workflow.md#import-and-attachment).
-- **Failed or uncertain transfer.** Report the filename, target, step, byte count, HTTP status, safe error code and request ID when available. If no request went out, say so. Inspect the saved record before obtaining a fresh ticket for missing work. If the file exceeds its limit or processing fails, leave it pending. For an eligible original the client cannot send, suggest the CRM upload control.
+- **Failed or uncertain transfer.** Report the target, step, byte count, HTTP status, safe error code and request ID when available. If no request went out, say so. Inspect the saved record before obtaining a fresh ticket for missing work. If the file exceeds its limit or processing fails, leave it pending. For an eligible original the client cannot send, suggest the CRM upload control.
