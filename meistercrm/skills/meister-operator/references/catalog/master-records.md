@@ -1,5 +1,19 @@
 # Catalog master records
 
+## Choose the catalog view
+
+| Request | Action |
+| --- | --- |
+| “Open the hotel catalog so I can browse Serengeti lodges.” | Call `open_catalog` with `kind: "hotel"` and `query: "Serengeti"`. The user can search the read-only cards and inspect permitted contract drawers. |
+| “Show me the names and IDs of our Serengeti lodges.” | Call `list_catalog_items` with the same filters and answer in text. Use `total` for counts and follow `has_more` with `offset` when retrieving all matches. |
+| “What is the August rate for this room?” | Resolve the room, then use `list_catalog_contracts` with `kind: "room"` and the room ID as `parent_id`. Check the relevant [contract conditions](contracts.md). |
+
+For either catalog search, choose the [kind](item-types.md) from the request. To browse rooms, supply the hotel's ID as `parent_id`. If needed, resolve the hotel first with `list_catalog_items`. Ask which hotel if several match.
+
+If the client cannot display widgets or `open_catalog` is missing or disabled, use `list_catalog_items` with the same filters when available. If the tool already returned usable items, summarize them directly. Never claim a panel opened without evidence. Respect missing catalog or contract permissions.
+
+## Record tools
+
 | MCP tool | How to use it |
 | --- | --- |
 | `describe_catalog_type` | Choose the [record kind](item-types.md) and look up its current writable fields. |

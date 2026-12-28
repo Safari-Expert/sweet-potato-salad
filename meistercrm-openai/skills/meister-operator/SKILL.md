@@ -1,6 +1,6 @@
 ---
 name: meister-operator
-description: Use the connected MeisterCRM MCP to manage workspace settings, leads, tasks, correspondence, catalog items, rates, proposals and itineraries. Create Included & Excluded sets and apply them to Drafts. Build a sample itinerary or proposal from a website and verify its services and demo quote.
+description: Use the connected MeisterCRM MCP to browse the interactive catalog, find items and rates, and manage workspace settings, leads, tasks, correspondence, catalog records, proposals and itineraries. Create Included & Excluded sets and apply them to Drafts. Build a sample itinerary or proposal from a website and verify its services and demo quote.
 ---
 
 # Meister Operator
@@ -31,11 +31,13 @@ Read [Approval gates](references/approval-gates.md) first for the actions that r
 
 ## Destinations and catalog
 
+Use `open_catalog` only when the user asks to browse interactively, open a catalog search panel or inspect a contract drawer. Use `list_catalog_items` for ordinary searches, counts, itinerary planning, automation and verification, or when interactive browsing is unavailable. For factual rate questions use `list_catalog_contracts` on the matched parent.
+
 | Reference | What it covers |
 | --- | --- |
 | [Destination setup](references/destination-setup.md) | Resolve geographic stops and transit endpoints, initialize destination details and verify text and photos. |
 | [Catalog item types](references/catalog/item-types.md) | Identify the catalog type, parent and writable fields for each service. |
-| [Catalog records](references/catalog/master-records.md) | Measure descriptions, choose pictures, verify galleries and remove or replace individual photo or video slides. |
+| [Catalog records](references/catalog/master-records.md) | Choose interactive browsing or a data lookup, maintain descriptions and pictures, verify galleries and remove or replace individual slides. |
 | [File uploads](references/catalog/file-uploads.md) | Send an original photo, agency logo, PDF or workbook directly from local storage and verify the receipt. |
 | [Catalog contracts](references/catalog/contracts.md) | Inspect and maintain individual supplier rates and their coverage. |
 | [Catalog imports and exports](references/catalog/import-export.md) | Stage and validate a workbook, import reviewed rates, attach a contract PDF or export catalog data. |
