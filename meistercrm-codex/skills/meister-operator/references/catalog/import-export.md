@@ -6,10 +6,12 @@ For a supplier onboarding or contract review, use **Meister PDF to Contract** to
 
 | MCP tool | How to use it |
 | --- | --- |
-| `stage_catalog_contract_file` | Submit the original filename and standard base64 bytes in `content_base64`. The XLSX limit is 8 MiB and the PDF limit is 5 MiB. Keep the returned `file_id`, valid for 30 minutes on the same connection. |
+| `prepare_file_upload` | For a [local file](file-uploads.md), use `contract_stage` to stage a workbook up to 8 MiB or a PDF up to 5 MiB. Keep the staged `file_id` for up to 30 minutes on the same connection. Use `contract_pdf` to attach an [approved](../approval-gates.md) PDF directly to its master. Verify each PUT receipt before continuing. |
 | `validate_catalog_contract_import` | Supply the staged workbook’s `file_id`, owner `kind`, master `id` and `language`. The importer previews the first worksheet. For a hotel, target the hotel ID with its existing rooms. |
 | `commit_catalog_contract_import` | Review the ready preview with the user under [Approval Gates](../approval-gates.md). Send the approved `validation_id` and `confirmed: true`. Reusing that ID retrieves the receipt. |
 | `attach_catalog_contract_pdf` | Check the current attachments. After [approval](../approval-gates.md), pass the original staged PDF’s `file_id`, owner `kind`, master `id` and `confirmed: true`. Verify the attachment on the identified master. |
+
+Stage only the approved supplier workbook or rate sheet. Check the filename and contents for identity documents, card details, credentials and unrelated customer records before upload. A successful upload does not certify that the document is safe. If in doubt, ask for a clean supplier file. Preserve the approved original bytes when attaching a PDF.
 
 ## Check the rates
 

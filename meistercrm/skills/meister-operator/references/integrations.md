@@ -3,7 +3,7 @@
 ## Connect a client
 
 1. Open **Settings → Integrations → MCP**, choose the client, and copy its setup prompt into that client. For manual setup, use the server address and client ID displayed on the card.
-2. Sign in and review the client, account and workspace. Choose **Read only**, **Select all**, or expand a category and select individual actions. The choices depend on the client's requested actions and the user's role.
+2. Sign in and review the client, account and workspace. **Restricted** starts with eligible lead, task, proposal and catalog reads. **Read only** includes all eligible reads, including email and WhatsApp history when available. **Full access** selects all eligible actions. Adjust individual actions or use **Clear all** to start with none. The choices depend on the client's requested actions and the user's role.
 3. For an identity check, use `get_context` with no arguments when granted. Verify the user and workspace returned. For a settings-only connection, `get_workspace_settings` reads the workspace identity and signed-in profile when available.
 
 ## Select grants for a workflow
