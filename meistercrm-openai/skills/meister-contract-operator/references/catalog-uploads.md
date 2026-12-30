@@ -12,7 +12,7 @@ If a photo exceeds the stated limits, the client cannot transfer the original, o
 
 Check the name and contents first. If either includes identity documents, restricted identifiers, payment details, credentials or unrelated customer data, stop and request a clean original. Never repeat a sensitive filename in a report.
 
-Call `prepare_file_upload` with `purpose`, `filename` (basename), `mime_type` and `size` in bytes. Follow [Approval gates](approval-gates.md) before preparing a replacement or PDF attachment.
+Follow [Approval gates](approval-gates.md) before preparing a replacement or PDF attachment. Start the bundled `scripts/upload_file.py` helper as described in **Meister Operator → File uploads**. Keep it running. Call `prepare_file_upload` with its public `upload_challenge` and `size` in bytes, plus the reviewed `filename` (basename), `purpose`, `mime_type` and the target fields below.
 
 | Purpose | Target and operation | Limits and checks |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Call `prepare_file_upload` with `purpose`, `filename` (basename), `mime_type` an
 
 Include `contract_workflow: true` for a gallery, replacement or location photo in this workflow. Omit it for a country or document.
 
-Follow **Meister Operator → File uploads** for the bundled `scripts/upload_file.py` helper. Give it only the local path as an argument and pipe the fresh ticket object privately over stdin. With direct file transfer support, send one raw PUT to the ticket's `upload_url` on the connected MeisterCRM HTTPS origin at `/mcp/upload` with `Authorization: Bearer <upload_token>` and the exact `Content-Type` and `Content-Length`. Use each ticket once within five minutes. A connection allows five unclaimed tickets. Disable redirects and retries. Keep tokens and bytes out of chat, logs, command lines and saved scripts. Check the receipt and saved record before continuing.
+Return the tool result's public `data` object to that same process within five minutes, using one JSON line on stdin or its `--reply-file` option. Only the helper sends the original bytes and private proof to MeisterCRM. Keep both out of chat, logs, command lines and saved scripts. Check the receipt and saved record before continuing.
 
 ## Remove or replace a gallery slide
 
